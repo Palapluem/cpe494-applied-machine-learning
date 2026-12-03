@@ -8,4 +8,6 @@ The robot discretizes eight IR distances and one smell bearing, fits categorical
 
 The current stability experiment adds scripted demonstrations near states where the earlier model became stuck. Across 60 paired scenes of 5,000 actions, food collected rose from **297 to 1,130**, and scenes with food after action 2,500 rose from **2 to 45**. Both profiles had collisions in two scenes. The [experiment report](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/evidence/stability/README.md) includes the test conditions, run records, and remaining failure cases.
 
+A later test investigates turning in place near food. The trial reduced near-food turns per successful eat from **16.88 to 8.66** across 60 new paired scenes, but collisions affected **9 scenes instead of 4**. The stability profile remains the recommended run. [Motion study and replay instructions](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/evidence/motion/README.md)
+
 The brief asks for `history_all.csv` from a previous assignment. The origin of some existing WASD rows has not been established, and the stability profile also contains scripted examples. Confirm the data source before submission. [Research plan and development history](PLAN.md)
