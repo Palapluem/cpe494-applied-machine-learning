@@ -1,21 +1,11 @@
-# Assignment 7: Naïve Bayes
+# Assignment 7 · Naïve Bayes
 
-The supplied brief is [AML Assignment 07 NB 2026.pdf](<AML Assignment 07 NB 2026.pdf>).
-It asks students to use recorded PyNBSimbot data, discretize the sensor inputs,
-build Naïve Bayes conditional probability tables for the four movement actions,
-and use the model to control a second robot. The instructor starter is in the
-separate fork on the
-[`assignment-7-nb` branch](https://github.com/Palapluem/cpe-aml/tree/assignment-7-nb/asm-7_PyNBSimbot).
-The starter folder contains the simulator and history-collection examples; it
-does not yet contain an implemented Naïve Bayes controller.
+The [assignment brief](<AML Assignment 07 NB 2026.pdf>) asks students to collect SimBot sensor readings and movement commands, build Naïve Bayes conditional probability tables, and use the highest-scoring action to control the robot. The document's cover calls the task Assignment 8; the course folder and filename call it Assignment 7.
 
-Lecture 7 files are in
-[`Lecture 7: Naïve Bayes Classifier`](<../../lecture/Lecture 7_Naïve Bayes Classifier/>).
-The brief names `history_all.csv` from a previous assignment as training input;
-that data file is not included with the starter.
+The group implementation, run instructions, training histories, and evaluation records are in the private [cpe-aml Assignment 7 branch](https://github.com/Palapluem/cpe-aml/tree/assignment-7-nb/asm-7_PyNBSimbot). In the shared local workspace, that repository is at `assignment/cpe-aml/asm-7_PyNBSimbot`.
 
-## Numbering in the supplied brief
+The robot discretizes eight IR distances and one smell bearing, fits categorical probabilities from the history, and selects among forward, backward, left, and right. The implementation uses Laplace smoothing with `alpha=1` and log scores for the MAP decision. The supplied [Lecture 7 materials](<../../lecture/Lecture 7_Naïve Bayes Classifier/>) explain the underlying Bayes classifier.
 
-The filename says Assignment 07, but the document cover says “AML-Assignment#8
-- NB.” The original file is kept unchanged. Confirm the intended assignment
-number with the instructor before using it in a submission label.
+The current stability experiment adds scripted demonstrations near states where the earlier model became stuck. Across 60 paired scenes of 5,000 actions, food collected rose from **297 to 1,130**, and scenes with food after action 2,500 rose from **2 to 45**. Both profiles had collisions in two scenes. The [experiment report](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/evidence/stability/README.md) includes the test conditions, run records, and remaining failure cases.
+
+The brief asks for `history_all.csv` from a previous assignment. The origin of some existing WASD rows has not been established, and the stability profile also contains scripted examples. Confirm the data source before submission. [Research plan and development history](PLAN.md)

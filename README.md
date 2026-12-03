@@ -271,7 +271,10 @@ parameter check and run details.
 The [Assignment 7 brief and numbering note](<assignment/Assignment 7/>) are
 kept here, and Lecture 7 materials are in
 [`Lecture 7: Naïve Bayes Classifier`](<lecture/Lecture 7_Naïve Bayes Classifier/>).
-The starter package is on the separate
+The runnable Naïve Bayes implementation is on the separate
 [`assignment-7-nb` branch](https://github.com/Palapluem/cpe-aml/tree/assignment-7-nb/asm-7_PyNBSimbot).
-That branch contains the supplied PyNBSimbot starter; the Naïve Bayes
-controller is still to be implemented.
+Its [guide](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/README.md)
+covers the controller, recorded histories, setup, and evaluation. The latest
+stability study reports paired simulator results and remaining collision cases.
+The source of part of the earlier training history remains to be confirmed
+against the assignment's data requirement.
