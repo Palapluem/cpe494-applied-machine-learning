@@ -4,7 +4,7 @@
 
 สถานะ **ผลทดลองรอบล่าสุด · อัปเดต 4 ธันวาคม 2026**
 
-ข้อสรุปล่าสุดอยู่ในหัวข้อ 17: runner ใช้ direct MAP และ `history_all.csv` ที่รวมไฟล์ A4 14,652 แถวกับ 988 แถวจาก session WASD ของ A7. `history_from_a4.csv` ตรงทุกไบต์กับ A4 archive ใน commit `f48f040`. รอบประเมินล่าสุด 20 ฉากได้ 2 foods และ 19,765 collisions ต่อ 100,000 actions; GUI 5,000 actions ที่ seed 11 จบปกติแต่หุ่นไม่เคลื่อนจากจุดเริ่มและไม่กินอาหาร. ไม่พบ candidate ที่ผ่านเกณฑ์พฤติกรรม จึงคง direct-MAP ไว้โดยไม่อ้างว่าผลเท่าหรือดีกว่าคลิป.
+ผลล่าสุดอยู่ในหัวข้อ 18: A4 มี action pair ตรงกับ WASD อยู่แล้ว. การ relabel แบบ sensor-guided ให้ 13 foods/4,951 collisions บน 20 ฉากเดิม เทียบกับ 2/19,765 ของ baseline แต่ 19/20 ฉากยังค้างยาวและไม่มีอาหารใน 7 ฉากเริ่มต้นปกติ จึงไม่ promote. `history_all.csv` เดิมและ direct-MAP runner ยังคงเป็นไฟล์ส่ง; A4 archive ตรงกับ snapshot ทุกไบต์.
 
 ### เพิ่มความเสถียรของการเดินหลังอาหารย้าย
 
@@ -318,3 +318,12 @@ Bernoulli NB เหมาะเมื่อแต่ละช่องมีส�
 - **Promotion decision:** smoothing, class reweighting, scripted corrections, feature weighting, and Bayesian extensions did not produce a candidate that passed the fresh-scene checks while retaining the required training data and direct-MAP behavior. Keep the assignment-aligned runner and dataset; do not claim it performs at the peer-video level. The five videos average **31.2 foods / 42.6 collisions per approximately 5,001 actions**, but are not paired with our scenes and do not provide enough source data to reproduce their models.
 - **Verification:** the local unit suite passed **60/60**; compilation, dependency checks, CLI checks, deterministic data rebuild/hash comparison, and `git diff --check` passed. The macOS GUI run was exercised; Windows GUI behavior was not.
 - **Submission status:** files and instructions are runnable, but the measured movement/eating behavior is **not yet a successful result**. If submitting tonight, report these figures accurately and do not describe the performance as better than or equivalent to the videos.
+
+## 18. Sensor-to-WASD relabel experiment · 4 December 2026
+
+- **Input check:** all 14,652 A4 records already contain valid A7 action pairs: Forward `(0,5)` 8,667 times, Backward `(0,-5)` 1,222, Left `(-5,0)` 2,360, and Right `(5,0)` 2,403. Converting those pairs to W/S/A/D labels without changing their meaning would reproduce the same labels and cannot itself improve accuracy.
+- **Derived-label trial:** to test the suggested alternative, replayed the A4 sensor rows through the existing sensor-guided demonstration policy and replaced only their action labels. Kept the 988 A7 manual labels unchanged. These were explicitly synthetic labels, saved under `/tmp` for the trial only; `history_all.csv` and its A4 source were not changed.
+- **Development screen:** compared the relabeled candidates with the original training labels on the same 8 scenes × 5,000 actions. Baseline produced **1 food / 4,963 collisions**; threshold 30 produced **5 / 0**, threshold 60 **3 / 4,958**, and threshold 90 **0 / 0**. Threshold 30 still had long stationary tails in 7/8 scenes. Changing its Naïve Bayes smoothing to `α = 0.5, 2, 5` left its food, collision, and stall results effectively unchanged.
+- **Held-out confirmation:** evaluated the threshold-30 candidate against the baseline on the same 20 scenes × 5,000 actions: candidate **13 foods / 4,951 collisions**, baseline **2 / 19,765**. Candidate food occurred in 7/13 randomized-food scenes and **0/7 default-start scenes**. Long stationary tails increased to **19/20** from **12/20** for baseline.
+- **Actual GUI:** candidate seed 11 completed 5,000 actions with **0 foods / 0 collisions**. It moved from `(20,560)` to `(129.01,546.09)`, but turned **4,978 times** and recorded 4,906 confined windows. This still does not look like reliable food seeking.
+- **Decision:** the relabel candidate improves aggregate food and collision counts on this paired set but fails the normal-start and confinement guardrails. Do not replace the original A4 labels or submit synthetic rows as real demonstrations. The derived trial files remain outside the repository; keep the original, byte-verified A4 history and all 988 actual A7 demonstrations.
