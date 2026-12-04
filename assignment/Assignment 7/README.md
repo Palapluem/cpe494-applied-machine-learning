@@ -8,6 +8,8 @@ The robot discretizes eight IR distances and one smell bearing, fits categorical
 
 `python assignmentNB.py` loads the tested stability history by default and prints the path at startup. Use `--data data/history_all.csv` to replay the recorded-history baseline. The GUI summary and evaluator report the same turning counters.
 
+`--policy assisted` is a separate motion demo. It uses the same Naïve Bayes model and adds geometry-based recovery for repeated turns and blocked moves. The default `map` policy implements the assignment's direct decision rule.
+
 The current stability experiment adds scripted demonstrations near states where the earlier model became stuck. Across 60 paired scenes of 5,000 actions, food collected rose from **297 to 1,130**, and scenes with food after action 2,500 rose from **2 to 45**. Both profiles had collisions in two scenes. The [experiment report](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/evidence/stability/README.md) includes the test conditions, run records, and remaining failure cases.
 
 The motion study measures long turns near food as well as food and collisions. Its follow-up tested three fixed recipes on separate sets of 60 paired scenes. The forward-alignment trial reduced near-food turns per successful pickup from **18.65 to 10.56**. A recovery trial reduced 180° turning streaks from **214 to 121**, but the trial recipes increased collisions across the full set of starts. The stability profile remains the recommended run. [Motion study and replay instructions](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/evidence/motion/README.md)
