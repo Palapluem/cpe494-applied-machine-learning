@@ -2,9 +2,9 @@
 
 > บันทึกแผนและผลทดลองตามลำดับเวลา ผลก่อนหน้าแต่ละช่วงสะท้อนข้อมูลที่มีในขณะนั้น ดูผลตรวจล่าสุดและวิธีรันใน [README ของ Assignment 7](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/README.md)
 
-สถานะ **ผลทดลองรอบล่าสุด · อัปเดต 4 ธันวาคม 2026**
+สถานะ **ผลทดลองรอบล่าสุด · อัปเดต 5 ธันวาคม 2026**
 
-ผลล่าสุดอยู่ในหัวข้อ 18: A4 มี action pair ตรงกับ WASD อยู่แล้ว. การ relabel แบบ sensor-guided ให้ 13 foods/4,951 collisions บน 20 ฉากเดิม เทียบกับ 2/19,765 ของ baseline แต่ 19/20 ฉากยังค้างยาวและไม่มีอาหารใน 7 ฉากเริ่มต้นปกติ จึงไม่ promote. `history_all.csv` เดิมและ direct-MAP runner ยังคงเป็นไฟล์ส่ง; A4 archive ตรงกับ snapshot ทุกไบต์.
+ผลส่งงานยึดหัวข้อ 20: fixed assignment bins, empirical class priors, categorical CPT และ direct-MAP ทุก action. การทดลอง smoothing เพิ่มเติมในหัวข้อ 21 ใช้ `α = 0.1–10` บน 12 ฉากใหม่และให้เส้นทางเหมือนกันทั้งหมด จึงคง Laplace `α = 1` ตาม lecture. ผล direct-MAP บน 40 ฉากยังได้ **1 food / 39,647 collisions**; ยังไม่มีผลที่อ้างว่าหุ่นหาอาหารได้อย่างเชื่อถือ. `history_all.csv` คงเดิมและ A4 archive ตรงกับ snapshot ทุกไบต์.
 
 ### เพิ่มความเสถียรของการเดินหลังอาหารย้าย
 
@@ -354,3 +354,11 @@ Bernoulli NB เหมาะเมื่อแต่ละช่องมีส�
 - **Action-label diagnostic:** grouped leave-one-session-out validation with the corrected bins gave mean fold macro-F1 **0.2051** (population SD **0.1174**); pooled accuracy was **0.5375**, below the **0.5961** majority-action baseline. A4 contributes 14,652/15,640 rows; the five A7 sessions contribute only 988, including 28 Backward examples. This is consistent with weak, imbalanced action demonstrations; it is not evidence that the MAP calculation is malfunctioning.
 - **Checks:** all **61 unit tests** passed; module compilation and the CLI help checks passed. The fixed-bin boundary tests cover ±10°, ±45°, and ±90°. Windows GUI behavior remains unverified.
 - **Current decision:** the implementation now follows the assignment's posterior-product/MAP procedure without a hidden steering policy, but its measured result is poor. Previous section 19's recovery numbers remain historical hybrid results and are superseded for submission purposes. Do not claim that the current model matches the peer videos. The assignment-faithful next improvement is to collect more varied, verified WASD demonstrations across scenes, especially states that require backward and obstacle-avoidance actions, then validate on untouched scenes before replacing the model.
+
+## 21. Assignment-bin smoothing screen · 5 December 2026
+
+- **Scope:** rechecked only the lecture-compatible categorical likelihood smoothing parameter. The runner used the assignment's fixed IR and smell bins, empirical action priors, all nine sensor CPTs, and direct MAP at every step. No safety policy, action override, class reweighting, or changed training label was used.
+- **Scenes:** 12 new paired simulator scenes × 5,000 actions per setting (60,000 actions per `α`), with four start locations, three headings per location, one fixed-food and two randomized-food scenes per location. Seeds were 93001–93012.
+- **Results:** each tested `α ∈ {0.1, 0.25, 0.5, 1, 2, 5, 10}` produced the identical trajectory summary: **0 foods, 9,888 collisions, 58,816 confined windows, 6/12 stationary tails ≥1,000 actions, and pose cycles in 12/12 scenes**. The 420,000-action screen found no smoothing value that improved the controller.
+- **Decision:** keep `α = 1`, the lecture's Laplace setting. Do not promote another value based on this search. The broader 40-scene direct-MAP result remains **1 food and 39,647 collisions / 200,000 actions**.
+- **Data and readiness:** `history_all.csv` remains at 15,640 rows and SHA-256 `0302ccca047280e021d445fdfc2f9e3d37d60eed543fd1bdeb0e442605b11d9a`. The program follows the written MAP procedure, but its measured food-seeking behavior is not ready to claim as successful. The next compliant improvement requires additional genuine, varied WASD demonstrations, especially for obstacle-avoidance and backward states; scripted labels must remain excluded.
