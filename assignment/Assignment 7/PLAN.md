@@ -327,3 +327,19 @@ Bernoulli NB เหมาะเมื่อแต่ละช่องมีส�
 - **Held-out confirmation:** evaluated the threshold-30 candidate against the baseline on the same 20 scenes × 5,000 actions: candidate **13 foods / 4,951 collisions**, baseline **2 / 19,765**. Candidate food occurred in 7/13 randomized-food scenes and **0/7 default-start scenes**. Long stationary tails increased to **19/20** from **12/20** for baseline.
 - **Actual GUI:** candidate seed 11 completed 5,000 actions with **0 foods / 0 collisions**. It moved from `(20,560)` to `(129.01,546.09)`, but turned **4,978 times** and recorded 4,906 confined windows. This still does not look like reliable food seeking.
 - **Decision:** the relabel candidate improves aggregate food and collision counts on this paired set but fails the normal-start and confinement guardrails. Do not replace the original A4 labels or submit synthetic rows as real demonstrations. The derived trial files remain outside the repository; keep the original, byte-verified A4 history and all 988 actual A7 demonstrations.
+
+## 19. Recovery-threshold confirmation · 5 December 2026
+
+- **Keep the assignment path explicit:** the default runner still fits categorical Naïve Bayes from the verified `history_all.csv` and uses direct MAP. The optional `--recovery-assist` path is a hybrid demonstration; report it separately because sensor-guided recovery is not Naïve Bayes action selection.
+- **Paired threshold check:** compared recovery food-turn thresholds 10°, 15°, and 20° on 40 fresh simulator scenes, each with 5,000 actions. The scenes used the four established start positions, ten headings across the two batches, one fixed-food scene per start in each batch, and randomized food in the remaining scenes. Every threshold saw the same seeds and scene settings.
+
+  | Threshold | Foods (mean ± sample SD / scene) | Collisions | 73-action confined windows | Scenes stationary ≥1,000 actions |
+  |---:|---:|---:|---:|---:|
+  | 10° | **1,504 (37.60 ± 11.80)** | 34 | **15,620** | 0 |
+  | 15° | 1,440 (36.00 ± 12.51) | 31 | 26,053 | 0 |
+  | 20° | 1,464 (36.60 ± 11.62) | **28** | 23,531 | 0 |
+
+- **Trade-off:** 10° yielded 40 more foods and 7,911 fewer confined windows than 20°, while recording six additional collisions across 200,000 actions. The paired food difference was +1.0 per scene, with an approximate 95% interval of −2.82 to +4.82 (15 wins, 7 ties, 18 losses); the increase in food is not conclusive. Keep 10° as the optional recovery default to favor food seeking and reduce confinement, while exposing the threshold as a command-line setting.
+- **Runtime check:** the actual macOS GUI at seed 11 completed 5,000 actions with 41 foods and 1 collision (8.2 foods per 1,000 actions). Cumulative foods at 1,000-action checkpoints were 7, 15, 26, 32, and 41. The MAP model selected 17 actions before the cycle detector activated; recovery selected 4,983. No near-food turn reversals or half-turn streaks were recorded. This remains a hybrid result.
+- **Validation and data integrity:** 65 unit tests, Python compilation, and `git diff --check` passed. The canonical `history_all.csv` hash remains `0302ccca047280e021d445fdfc2f9e3d37d60eed543fd1bdeb0e442605b11d9a`; temporary scripted demonstrations were not merged. The fork implementation is at commit `6b08bc3` on `assignment-7-nb`.
+- **Submission note:** the hybrid recovers the food-seeking behavior, but it must not be described as a pure Naïve Bayes result. If the instructor requires direct MAP at every action, use the default strict mode and report its poor measured performance honestly.
