@@ -56,7 +56,10 @@ A half turn means 36 consecutive turns in the same direction within 50 units of 
 
 In the fresh scenes, the mean number of turns near food per successful approach fell from 16.9 to 7.7. Food is the simulator's raw counter, including one overlap event for the previous history and two for the updated history. Both models eventually repeated a pose in all 20 scenes. The paired 95% bootstrap intervals for mean food and hit changes were [−0.30, +2.70] and [−1,524.50, +575.20] per 5,000 actions. Results vary with the scene.
 
+The follow-up recordings started from positions where the robot looped. Some training subsets found more food and reduced collisions, but still turned too often near food. Other subsets reduced full turns and ate less or collided more. The default CSV uses the history reported in the table above.
+
 ## Verification
 
-- `.venv/bin/python -m unittest discover -s tests` passed all 81 tests on macOS.
+- `.venv/bin/python -m unittest discover -s tests` passed all 82 tests on macOS.
 - Simulator results use Python 3.11 and Kivy 2.3.2. The demo ran in the Kivy GUI. The paired evaluation used the same simulator physics without the timed GUI loop.
+- The metrics log counts same-direction runs of at least 36 or 72 turn commands as half or full turn streaks. Each uninterrupted run counts once per threshold regardless of its duration. The existing near-food count uses the 50-unit threshold.

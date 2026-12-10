@@ -24,6 +24,8 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
         self.assertEqual(metrics.summary(), {
             "actions": 57,
             "turns": 53,
+            "half_turn_streaks": 1,
+            "full_turn_streaks": 0,
             "foods_eaten": 1,
             "near_food_turns_successful": 53,
             "near_food_turns_unfinished": 0,
@@ -44,6 +46,8 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
         self.assertEqual(metrics.summary(), {
             "actions": 6,
             "turns": 5,
+            "half_turn_streaks": 0,
+            "full_turn_streaks": 0,
             "foods_eaten": 1,
             "near_food_turns_successful": 2,
             "near_food_turns_unfinished": 3,
@@ -64,6 +68,8 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
         self.assertEqual(metrics.summary(), {
             "actions": 5,
             "turns": 4,
+            "half_turn_streaks": 0,
+            "full_turn_streaks": 0,
             "foods_eaten": 1,
             "near_food_turns_successful": 2,
             "near_food_turns_unfinished": 0,
@@ -84,6 +90,8 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
         self.assertEqual(metrics.summary(), {
             "actions": 6,
             "turns": 3,
+            "half_turn_streaks": 0,
+            "full_turn_streaks": 0,
             "foods_eaten": 2,
             "near_food_turns_successful": 2,
             "near_food_turns_unfinished": 1,
@@ -93,6 +101,15 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
             "near_food_turn_reversals": 0,
         })
         self.assertEqual(EpisodeMotionMetrics().summary()["actions"], 0)
+
+    def test_counts_spins_away_from_food_and_resets_on_direction_change(self):
+        metrics = EpisodeMotionMetrics()
+        for action in "R" * 144 + "L" * 35 + "F" + "L" * 36:
+            metrics.record_step(action, 150.0)
+        result = metrics.summary()
+        self.assertEqual(result["half_turn_streaks"], 2)
+        self.assertEqual(result["full_turn_streaks"], 1)
+        self.assertEqual(result["near_food_half_turn_streaks"], 0)
 
     def test_unknown_action_is_rejected(self):
         metrics = EpisodeMotionMetrics()

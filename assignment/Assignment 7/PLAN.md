@@ -657,3 +657,20 @@ No teacher-derived candidate passed both the food and stability checks. Keep the
 - Added [`implementation/`](implementation/README.md) so a TA can inspect and run the current A7 work without access to the private repo. It is a snapshot of cpe-aml `assignment-7-nb` commit `6129e9a` and contains the controller, simulator, unit tests, requirements, canonical `history_all.csv`, A4 source history, and five manual A7 sessions.
 - Excluded `.venv`, generated auto-session logs, temporary candidates, and experiment scratch files. No visibility setting on cpe-aml was changed. The snapshot is public and should be refreshed from the branch if the source changes.
 - The copied project is **7.2 MB**. Text line endings and trailing whitespace were normalized for the public snapshot; controller logic is unchanged. Its 81-test unit suite and compile check pass from the snapshot; the private source branch remains unchanged.
+
+## 40. Corrective demonstrations for turning loops · 10 December 2026
+
+The checked-in NB used only Forward and Right in the three 5,000-action regression runs. Each run eventually repeated its pose after 72 right turns at the same position. Seed 73621 also reached 52 consecutive turns within 50 units of food. When the robot revisits the same observations, direct MAP repeats its decision. The rebinned history has 284 input patterns with conflicting action labels, so an expert with route information cannot always be imitated by one MAP action per pattern.
+
+Following the TA's guidance on demonstrators and the idea of [collecting examples at learner-visited states](https://proceedings.mlr.press/v15/ross11a.html), an A7 route teacher recorded 21,120 actual F/B/L/R actions in 66 episodes. Forty-seven episodes began at a pose where the student had repeated, and the rest started from varied poses. The route teacher reached 200 foods with zero hits during collection. Separate recovery branches retained 9,773 steps from executed attempts that reached food. Teachers and spatial route information are used during collection. The classifier still fits nine CPTs from pre-action sensor readings and executes the highest posterior action.
+
+| Candidate and matched evaluation | Previous food / hits | Candidate food / hits | Eats after a near-food half turn |
+|---|---:|---:|---:|
+| Route data candidate, 20 scenes × 5,000 actions | 59 / 16,713 | 85 / 7,649 | 4 → 7 |
+| Steering focused route subset, 20 other scenes × 5,000 actions | 93 / 10,003 | 53 / 18,603 | 3 → 5 |
+| Recovery branches plus current history, 20 other scenes × 5,000 actions | 61 / 27,319 | 86 / 23,531 | 6 → 9 |
+| Selectively sampled steering examples, 20 other scenes × 5,000 actions | 115 / 17,854 | 89 / 30,137 | 4 → 4 |
+
+The first candidate reached 18 foods and zero hits in the Kivy GUI at the worksheet start (seed 11, 5,000 actions). In the matched run it still repeated a pose in every scene and increased near-food half turns before successful eats. The second candidate lost food and increased hits. The third candidate reduced full turn streaks from 14 to 11 and long stationary tails from 19 to 15 scenes, while increasing near-food half turns before successful eats. The evaluator now counts half and full turns even when the target is far away, in addition to the near-food metrics.
+
+The steering sample reduced full turn streaks from 16 to 12, with more hits and fewer foods. None of these sets met both motion and food goals in the paired evaluations, so the default history and MAP decision rule remain the same. The training candidates contain a mix of old demonstrated actions and new automated simulator recordings.

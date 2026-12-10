@@ -26,6 +26,10 @@ class EpisodeMotionMetrics:
     def __init__(self) -> None:
         self._actions = 0
         self._turns = 0
+        self._previous_turn = None
+        self._turn_streak = 0
+        self._half_turn_streaks = 0
+        self._full_turn_streaks = 0
         self._foods_eaten = 0
         self._pending_near_food_turns = 0
         self._pending_half_turn = False
@@ -60,6 +64,15 @@ class EpisodeMotionMetrics:
         self._actions += 1
         if is_turn:
             self._turns += 1
+            self._turn_streak = self._turn_streak + 1 if action == self._previous_turn else 1
+            self._previous_turn = action
+            if self._turn_streak == _HALF_TURN_ACTIONS:
+                self._half_turn_streaks += 1
+            elif self._turn_streak == 2 * _HALF_TURN_ACTIONS:
+                self._full_turn_streaks += 1
+        else:
+            self._turn_streak = 0
+            self._previous_turn = None
 
         if near_food_turn:
             self._pending_near_food_turns += 1
@@ -94,6 +107,8 @@ class EpisodeMotionMetrics:
         return {
             "actions": self._actions,
             "turns": self._turns,
+            "half_turn_streaks": self._half_turn_streaks,
+            "full_turn_streaks": self._full_turn_streaks,
             "foods_eaten": self._foods_eaten,
             "near_food_turns_successful": self._near_food_turns_successful,
             "near_food_turns_unfinished": self._pending_near_food_turns,
