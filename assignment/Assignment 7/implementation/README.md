@@ -58,6 +58,10 @@ In the fresh scenes, the mean number of turns near food per successful approach 
 
 The follow-up recordings started from positions where the robot looped. Some training subsets found more food and reduced collisions, but still turned too often near food. Other subsets reduced full turns and ate less or collided more. The default CSV uses the history reported in the table above.
 
+### Class-balance screening
+
+A later paired screening used 25 scenes (one worksheet start and 24 randomized starts), with 5,000 actions per scene. The current history recorded 184 foods and 7,246 collisions. A balanced A4+A7 sample with 1,230 rows per action recorded 35 foods and 57,324 collisions; an A4-only sample with 1,222 rows per action recorded 9 foods and 4,904 collisions. A teacher-relabeled, unique-state sample with 138 rows per action recorded 14 foods and no collisions. Every candidate repeated a pose in all 25 scenes. None replaced the current history. These scenes were reused while screening candidates, so the results are not an untouched final holdout.
+
 ## Verification
 
 - `.venv/bin/python -m unittest discover -s tests` passed all 82 tests on macOS.
