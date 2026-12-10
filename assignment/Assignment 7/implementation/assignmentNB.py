@@ -58,6 +58,28 @@ class ConfinementTracker:
             self.current_streak = 0
 
 
+def validate_start_position(
+    position: tuple[float, float],
+    obstacles: list[tuple[float, float, float, float]],
+    map_size: tuple[float, float],
+    robot_size: tuple[float, float] = (20, 20),
+) -> None:
+    """Reject an invalid evaluation start before the simulation begins."""
+    x, y = (float(value) for value in position)
+    width, height = (float(value) for value in robot_size)
+    map_width, map_height = (float(value) for value in map_size)
+    if not (0 <= x <= map_width - width and 0 <= y <= map_height - height):
+        raise ValueError("Start position places the robot outside the map")
+
+    for obstacle_x, obstacle_y, obstacle_width, obstacle_height in obstacles:
+        overlaps_x = x < obstacle_x + obstacle_width and x + width > obstacle_x
+        overlaps_y = y < obstacle_y + obstacle_height and y + height > obstacle_y
+        if overlaps_x and overlaps_y:
+            raise ValueError(
+                f"Start position ({x:g}, {y:g}) overlaps an obstacle; choose a clear area"
+            )
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -317,8 +339,6 @@ def run(args: argparse.Namespace) -> None:
         robot_start_pos=start_position,
     )
     try:
-        from collect_history import validate_start_position
-
         validate_start_position(
             start_position,
             [(obs.x, obs.y, obs.width, obs.height) for obs in app.simbot.obstacles],
