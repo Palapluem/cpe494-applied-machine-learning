@@ -12,6 +12,7 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
         self.assertEqual(metrics.summary()["near_food_turns_successful"], 0)
         self.assertEqual(metrics.summary()["near_food_turns_unfinished"], 52)
         self.assertEqual(metrics.summary()["max_consecutive_near_food_turns"], 52)
+        self.assertEqual(metrics.summary()["successful_approaches_with_half_turn"], 0)
 
         # Recorded actions 828-832: F F F R F (eat).
         for action, distance, ate in (
@@ -28,6 +29,7 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
             "near_food_turns_unfinished": 0,
             "max_consecutive_near_food_turns": 52,
             "near_food_half_turn_streaks": 1,
+            "successful_approaches_with_half_turn": 1,
             "near_food_turn_reversals": 0,
         })
 
@@ -47,6 +49,7 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
             "near_food_turns_unfinished": 3,
             "max_consecutive_near_food_turns": 3,
             "near_food_half_turn_streaks": 0,
+            "successful_approaches_with_half_turn": 0,
             "near_food_turn_reversals": 3,
         })
 
@@ -66,6 +69,7 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
             "near_food_turns_unfinished": 0,
             "max_consecutive_near_food_turns": 1,
             "near_food_half_turn_streaks": 0,
+            "successful_approaches_with_half_turn": 0,
             "near_food_turn_reversals": 0,
         })
 
@@ -85,6 +89,7 @@ class EpisodeMotionMetricsTests(unittest.TestCase):
             "near_food_turns_unfinished": 1,
             "max_consecutive_near_food_turns": 1,
             "near_food_half_turn_streaks": 0,
+            "successful_approaches_with_half_turn": 0,
             "near_food_turn_reversals": 0,
         })
         self.assertEqual(EpisodeMotionMetrics().summary()["actions"], 0)

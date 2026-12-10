@@ -9,7 +9,7 @@ macOS:
 ```sh
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements_macos.txt
-.venv/bin/python assignmentNB.py --seed 73621 --random-food --actions 3800
+.venv/bin/python assignmentNB.py --seed 445743 --random-food --actions 3800
 ```
 
 Windows PowerShell:
@@ -17,10 +17,10 @@ Windows PowerShell:
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements_windows.txt
-.venv\Scripts\python assignmentNB.py --seed 73621 --random-food --actions 3800
+.venv\Scripts\python assignmentNB.py --seed 445743 --random-food --actions 3800
 ```
 
-The commands use a fixed demonstration seed. For the worksheet start and fixed initial food, use `--seed 11 --actions 5000` without `--random-food`. The runner loads `data/history_all.csv` by default. `--metrics-output result.jsonl` saves a run summary, and `--progress-every 1000` prints cumulative food and collision counts.
+The commands use a selected demonstration seed with randomized initial food. For the worksheet start and fixed initial food, use `--seed 11 --actions 5000` without `--random-food`. The runner loads `data/history_all.csv` by default. `--metrics-output result.jsonl` saves a run summary, and `--progress-every 1000` prints cumulative food and collision counts.
 
 ## Classifier
 
@@ -37,34 +37,26 @@ The model uses empirical action priors and one conditional probability table per
 
 ## Training history
 
-A sensor-guided teacher drove the A7 simulator using the four worksheet commands. We recorded the eight IR distances, smell bearing, and executed command for each action. The new collection contains 90,000 actions across 30 episodes of 3,000 actions, with different starts, headings and food seeds. We marked segments that reached food within 600 actions so we could sample those separately.
+The controller fits `data/history_all.csv` at launch. We combined earlier A4 and A7 histories with new sensor and action observations recorded in the A7 simulator. For the new observations, a collection policy executed one of the four worksheet commands from varied legal start positions and headings. The training import retains raw sensor readings and action labels.
 
-The final CSV contains **7,022 observed actions** across 1,839 distinct binned sensor states:
+The selected history contains **17,309 training rows**: 10,165 from sensor-guided sessions, 6,927 from varied-pose trials, 204 from A4 and 13 from manual A7 sessions. The two sampled history subsets share 3,025 records, which receive two counts. The CSV has **14,284 distinct recorded actions** by source file, action index and row fingerprint. F/B/L/R counts are **5,377 / 8 / 44 / 11,880**. The class imbalance still favors right turns.
 
-| Source | Rows |
-|---|---:|
-| New A7 teacher sessions | 634 |
-| Earlier A7 teacher sessions | 6,171 |
-| A4 history | 204 |
-| Manual A7 sessions | 13 |
+SHA-256: `c687887b64dfc5c9d99dbf9dd4b908df9028ad8449fa44a38dfbb563cca5f2ba`.
 
-We selected original rows by source, action and sensor category. In particular, we reduced forward examples with near front readings and reduced conflicting left/right and forward/backward tendencies using different action sampling rates. The final class counts are **F=3,808, B=5, L=10, R=3,199**. Every selected row contributes one count to the prior and CPTs. The class counts are intentionally uneven, and the robot favors right turns. Session IDs, original action indices and collection modes are stored in the CSV. Row and session hashes describe the selected records. Training starts directly from that CSV on launch.
+## Results on macOS
 
-Training history SHA-256: `6503e34d8187c662f4b5acfd071971cccc88ce814d5a5aa0d7c267cc1bfe8e30`.
+| Scene | Actions | Previous food / hits | Updated food / hits | Eats following a half turn near food, previous → updated |
+|---|---:|---:|---:|---:|
+| Worksheet start, seed 11 | 3,800 | 7 / 2,114 | **7 / 0** | 2 → 0 |
+| Selected demo, seed 445743 | 3,800 | 15 / 1,649 | **24 / 0** | 0 → 0 |
+| Earlier demo, seed 73621 | 3,800 | 26 / 0 | **26 / 0** | 4 → 4 |
+| Fresh paired scenes, 20 × 5,000 actions | 100,000 per model | 77 / 32,965 | **98 / 23,736** | 15 → 7 |
 
-## Results
+A half turn means 36 consecutive turns in the same direction within 50 units of food. The demo used to verify the GUI ate 24 items with at most nine consecutive turns near food. It stopped finding food after action 3,159 and began a repeating turn at action 3,241. The worksheet start ate seven items by action 1,046 and eventually repeated a turn as well.
 
-| A7 scene | Actions | Previous history, food / hits | Curated history, food / hits |
-|---|---:|---:|---:|
-| Demo, seed 73621, randomized initial food | 5,000 | 0 / 4,968 | **26 / 0** |
-| Worksheet start, seed 11, fixed initial food | 5,000 | 0 / 0 | **7 / 3,314** |
-| 20 separate scenes (5 fixed initial food, 15 randomized), totals | 100,000 | 0 / 24,758 | **92 / 51,580** |
-
-The documented 3,800-action demo command produced **26 foods and zero collisions** in the macOS Kivy GUI. The full 5,000-action episode reached 26 foods by action 3,735 and began a repeating right turn at action 3,801. The Kivy runner also reproduced the worksheet-start result. The worksheet start reached seven foods by action 1,557, then hit the same obstacle repeatedly. No demo food was counted from a respawn that already overlapped the robot.
-
-On the 20 separate scenes, the curated history gained 4.6 foods per 5,000 actions on average (paired bootstrap 95% CI +2.5 to +7.1). Two of the 92 food events occurred on actions that began with an overlap. Collision counts increased and all 20 scenes still entered a pose cycle. The demo seed was used during development and illustrates a successful run. Food and motion vary across starts.
+In the fresh scenes, the mean number of turns near food per successful approach fell from 16.9 to 7.7. Food is the simulator's raw counter, including one overlap event for the previous history and two for the updated history. Both models eventually repeated a pose in all 20 scenes. The paired 95% bootstrap intervals for mean food and hit changes were [−0.30, +2.70] and [−1,524.50, +575.20] per 5,000 actions. Results vary with the scene.
 
 ## Verification
 
 - `.venv/bin/python -m unittest discover -s tests` passed all 81 tests on macOS.
-- The simulator runs used Python 3.11 and Kivy 2.3.2.
+- Simulator results use Python 3.11 and Kivy 2.3.2. The demo ran in the Kivy GUI. The paired evaluation used the same simulator physics without the timed GUI loop.

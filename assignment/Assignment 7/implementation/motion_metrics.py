@@ -28,6 +28,8 @@ class EpisodeMotionMetrics:
         self._turns = 0
         self._foods_eaten = 0
         self._pending_near_food_turns = 0
+        self._pending_half_turn = False
+        self._successful_approaches_with_half_turn = 0
         self._near_food_turns_successful = 0
         self._near_food_turn_streak = 0
         self._max_consecutive_near_food_turns = 0
@@ -74,6 +76,7 @@ class EpisodeMotionMetrics:
             self._previous_near_turn = action
             if self._same_direction_streak == _HALF_TURN_ACTIONS:
                 self._near_food_half_turn_streaks += 1
+                self._pending_half_turn = True
         else:
             self._near_food_turn_streak = 0
             self._same_direction_streak = 0
@@ -82,7 +85,9 @@ class EpisodeMotionMetrics:
         if food_eaten:
             self._foods_eaten += 1
             self._near_food_turns_successful += self._pending_near_food_turns
+            self._successful_approaches_with_half_turn += int(self._pending_half_turn)
             self._pending_near_food_turns = 0
+            self._pending_half_turn = False
 
     def summary(self) -> dict[str, int]:
         """Return a snapshot; unfinished food attempts remain uncommitted."""
@@ -94,5 +99,6 @@ class EpisodeMotionMetrics:
             "near_food_turns_unfinished": self._pending_near_food_turns,
             "max_consecutive_near_food_turns": self._max_consecutive_near_food_turns,
             "near_food_half_turn_streaks": self._near_food_half_turn_streaks,
+            "successful_approaches_with_half_turn": self._successful_approaches_with_half_turn,
             "near_food_turn_reversals": self._near_food_turn_reversals,
         }
