@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>CPE494 Open-Book Master Cheat Sheet (All 7 Lectures)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 12mm 14mm 12mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Sukhumvit Set", "Thonburi", "Segoe UI", sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.55;
+      font-size: 13.5px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 34px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+    header {
+      border-bottom: 3px solid #1d4ed8;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #0f172a;
+    }
+    header .meta {
+      font-size: 12px;
+      color: #475569;
+      text-align: right;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #fff;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .b-calc { background: #dc2626; }
+    .b-exp { background: #2563eb; }
+    .b-both { background: #7c3aed; }
+    .chapter {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 2px solid #e2e8f0;
+      page-break-inside: avoid;
+    }
+    .chapter-title {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h3 {
+      margin: 12px 0 6px 0;
+      font-size: 14px;
+      color: #1d4ed8;
+      border-left: 4px solid #3b82f6;
+      padding-left: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .formula-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      font-family: "Menlo", "SF Mono", "Consolas", monospace;
+      font-size: 12.5px;
+      color: #0f172a;
+      overflow-x: auto;
+    }
+    .trap-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 12.8px;
+      color: #7f1d1d;
+    }
+    .tip-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 12.8px;
+      color: #14532d;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 12.5px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    ul, ol {
+      margin: 4px 0 8px 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 4px; }
+    .math {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .chapter { page-break-inside: auto; }
+      .formula-box, .trap-box, .tip-box, table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>CPE494 Applied Machine Learning — Open-Book Master Cheat Sheet</h1>
+      <div style="font-size:13px; color:#334155; margin-top:4px;">สรุปครบทั้ง 7 บท (สูตรคำนวณ + ขั้นตอนทำโจทย์ + จุดดักคะแนน + พาร์ตบรรยาย) พร้อมปริ้นต์เข้าห้องสอบ</div>
+    </div>
+    <div class="meta">
+      <strong>Final Exam:</strong> 11 ธ.ค. | 18:00 – 00:00 (6 ชม.)<br>
+      <strong>กติกา:</strong> Open-Book (กระดาษ/หนังสือ) + เครื่องคิดเลขมีสติกเกอร์ ม.
+    </div>
+  </header>
+
+  <div class="tip-box">
+    <strong>แผนอ่าน 5 ชั่วโมง (16:40 – 21:00) ก่อนลุยแบบฝึกหัดตอน 3 ทุ่ม:</strong><br>
+    16:40–17:30 บทที่ 1 Fuzzy + บทที่ 7 Naïve Bayes (ง่าย เก็บแต้มไว) → 17:30–18:30 บทที่ 4 ANN (Perceptron &amp; Backprop) → 18:30–19:30 บทที่ 5 Decision Making &amp; MDP → 19:30–20:15 บทที่ 6 Q-Learning → 20:15–21:00 บทที่ 2 GA + บทที่ 3 Artificial Life → <strong>21:00+ ลุยไฟล์ 02_CPE494_Practice_Workbook_And_Solutions.html</strong>
+  </div>
+
+  <!-- LECTURE 1 -->
+  <section class="chapter" style="border-top:none; margin-top:8px;">
+    <div class="chapter-title">
+      <span>บทที่ 1: Fuzzy Logic Control (FLC)</span>
+      <span class="badge b-both">คำนวณ + อธิบาย</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>พาร์ตคำนวณ: 4 ขั้นตอนทำโจทย์ FLC</h3>
+        <ol>
+          <li><strong>Fuzzification:</strong> แปลงค่า Crisp เป็นค่า Membership μ ∈ [0, 1] จากกราฟสามเหลี่ยม/สี่เหลี่ยมคางหมู (เทียบบัญญัติไตรยางศ์เส้นตรง)</li>
+          <li><strong>Rule Evaluation:</strong>
+            <div class="formula-box">
+              Fuzzy OR (A ∨ B) = max(A, B)<br>
+              Fuzzy AND (A ∧ B) = min(A, B)<br>
+              *หมายเหตุเฉลยโจทย์หุ่นยนต์ IR: AND ใช้ผลคูณ μ1 × μ2 × μ3
+            </div>
+          </li>
+          <li><strong>Defuzzification (Weighted Mean of Centroids):</strong>
+            <div class="formula-box">
+              Output = Σ(firing_strength_i × centroid_i) / Σ(firing_strength_i)
+            </div>
+            ตัวอย่างสไลด์: Temp 65°F (Cool=0.4, Warm=0.7), Cloud 25% (Sunny=0.8, Cloudy=0.2)<br>
+            Rule 1 (Sunny ∧ Warm → Fast): min(0.8, 0.7) = 0.7 (centroid 75)<br>
+            Rule 2 (Cloudy ∧ Cool → Slow): min(0.2, 0.4) = 0.2 (centroid 25)<br>
+            Speed = (0.2×25 + 0.7×75) / (0.2 + 0.7) = 57.5 / 0.9 ≈ <strong>63.8 mph</strong>
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h3>พาร์ตอธิบายที่ออกสอบบ่อย</h3>
+        <ul>
+          <li><strong>Crisp vs. Fuzzy:</strong> Crisp เป็น Boolean {0, 1} ตัดขาด ส่วน Fuzzy มีระดับความจริง [0, 1] จัดการภาษาธรรมชาติ (Linguistic Variables)</li>
+          <li><strong>4 องค์ประกอบหลักของ FLC:</strong> (1) Fuzzification Interface, (2) Knowledge Base (Rule Base + Data Base), (3) Decision Making Logic (Inference), (4) Defuzzification Interface</li>
+          <li><strong>ข้อดี:</strong> ให้เอาต์พุตต่อเนื่องนุ่มนวล (Smooth interpolation) ใช้กฎน้อยกว่า Boolean และถ่ายทอดความรู้ผู้เชี่ยวชาญง่าย</li>
+          <li><strong>ข้อเสีย:</strong> ต้องจูน Membership Function เอง, ขยายขนาดกับปัญหาใหญ่ยาก</li>
+          <li><strong>หุ่นยนต์เคลื่อนที่:</strong> แยก 3 พฤติกรรม (FLC1 Reach Target, FLC2 Avoid Obstacles, FLC3 Explore) ผสานคำสั่งด้วย <strong>Fuzzy Supervisor</strong></li>
+        </ul>
+        <div class="trap-box">
+          <strong>จุดดักสอบ:</strong> Fuzzy Logic จัดการเรื่อง <strong>ความคลุมเครือ (Imprecision &amp; Vagueness)</strong> ไม่ใช่ความไม่แน่นอนเชิงความน่าจะเป็น (Uncertainty)! และในโจทย์หุ่นยนต์ IR (Fuzzy Control Exercise-solution.pdf) ใช้ผลคูณสำหรับ AND แล้วบวก Weighted Sum ตรง ๆ เป็น TOTAL TURN / TOTAL MOVE
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECTURE 2 -->
+  <section class="chapter">
+    <div class="chapter-title">
+      <span>บทที่ 2: Genetic Algorithm (GA)</span>
+      <span class="badge b-exp">เน้นอธิบาย + ออกแบบ</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>โครงสร้าง &amp; พารามิเตอร์หลัก</h3>
+        <ul>
+          <li><strong>Darwinian Loop:</strong> Initialize Population → Evaluate Fitness → ผ่านเงื่อนไขหยุด? (ใช่→จบ) → Select Survivors → Crossover &amp; Mutation → วนซ้ำ</li>
+          <li><strong>คำศัพท์:</strong> <em>Gene</em> = พารามิเตอร์ 1 ตัว | <em>Chromosome (Genotype)</em> = ชุดยีนที่เป็นคำตอบ | <em>Phenotype</em> = สิ่งที่สร้างจริงเพื่อวัด Fitness</li>
+          <li><strong>ตัวเชื่อม GA กับปัญหาจริง:</strong> (1) <strong>Coding</strong> (สำคัญที่สุด ลำดับยีนมีผล) และ (2) <strong>Fitness Function</strong></li>
+          <li><strong>Crossover (p_c ≈ 0.6–1.0):</strong> One-point, Two-point (ไม่แยกหัว-ท้ายเสมอไป), Uniform (สุ่ม bit mask) — ผสมยีนที่มีอยู่แล้ว</li>
+          <li><strong>Mutation (p_m ต่ำมาก เช่น 0.001):</strong> สร้าง/นำยีนที่หายไปกลับมา รักษา Diversity ถ้า p_m สูงเกินจะกลายเป็น Random Search</li>
+          <li><strong>แก้ Illegal Offspring ใน TSP (Modified Uniform Crossover):</strong> ตำแหน่งที่ mask=1 ก๊อปปี้เมืองจาก Parent 1 ตรง ๆ; ตำแหน่งที่ mask=0 เติมเมืองที่เหลือเรียงตามลำดับใน Parent 2</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ปัญหา Selection &amp; Fitness Range (ออกบรรยายบ่อยมาก!)</h3>
+        <table>
+          <tr><th>ปัญหา</th><th>สาเหตุ</th><th>ผลลัพธ์</th></tr>
+          <tr><td><strong>Premature Convergence</strong></td><td>ΔFitness กว้างเกินไป (Superfit ครองหมด)</td><td>ติด Local Max (Exploitation มากไป, Exploration น้อยไป)</td></tr>
+          <tr><td><strong>Slow Finishing</strong></td><td>ΔFitness แคบเกินไป (ไม่ต่างกัน)</td><td>ไม่มี Selection pressure ไม่เจอ Global Max (Exploration มากไป)</td></tr>
+        </table>
+        <ul>
+          <li><strong>วิธีแก้:</strong> ใช้ <strong>Tournament Selection</strong> (เลี่ยงปัญหาสเกล) หรือทำ <strong>Explicit Remapping</strong> ให้ Roulette Wheel:
+            (1) <em>Fitness Scaling</em> (แพ้ตัวสุดโต่ง), (2) <em>Fitness Windowing</em> (ลบด้วยค่าต่ำสุดของ n รุ่นล่าสุด เช่น n=10), (3) <em>Fitness Ranking</em> (ใช้ลำดับเป็น Fitness — แก้ปัญหา Superfit/Super-unfit ขาด มักดีที่สุด)</li>
+          <li><strong>Replacement Models:</strong> <em>Generational</em> (รุ่นเก่าตายหมด), <em>Generational + Elitism</em> (เก็บตัวดีสุดไว้ตรง ๆ), <em>Steady State</em> (พ่อแม่ 2 ตัวออกลูก 2 ตัวแทนที่ตัวตายทันที)</li>
+          <li><strong>Multi-criterion Fitness F(x)=Σw_i f_i(x_i):</strong> ปัญหาคือแพ้ Pareto front แบบ non-convex, เลือกน้ำหนักยาก, ไม่นิ่งเมื่อมี uncertainty</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECTURE 3 -->
+  <section class="chapter">
+    <div class="chapter-title">
+      <span>บทที่ 3: Artificial Life (A-Life / PySimbot)</span>
+      <span class="badge b-exp">เน้นอธิบาย</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>แนวคิดหลัก &amp; ความต่างจาก GA ปกติ</h3>
+        <ul>
+          <li><strong>นิยาม:</strong> การศึกษาระบบที่คล้ายสิ่งมีชีวิต กระบวนการดำรงชีวิต และวิวัฒนาการผ่านการจำลองคอมพิวเตอร์ หุ่นยนต์ หรือชีวเคมี</li>
+          <li><strong>ต่างจาก Generational GA อย่างไร:</strong> แทนที่จะประเมินทีละรุ่นตามเวลาคงที่ หุ่นยนต์จะ<strong>ใช้ชีวิตต่อเนื่องจนกว่าจะตาย</strong> (แบบ Steady-State) ตัวที่อยู่รอดนานกว่าจะมีโอกาสสืบพันธุ์และส่งต่อ DNA มากกว่า</li>
+        </ul>
+      </div>
+      <div>
+        <h3>กลไกการจำลองใน PySimbot</h3>
+        <ul>
+          <li><strong>เริ่มต้น:</strong> หุ่นยนต์ <strong>20 ตัว</strong> สุ่มโครโมโซม (กฎ Fuzzy), พลังงานเริ่มต้น <strong>energy = 300</strong></li>
+          <li><strong>ลดพลังงาน:</strong> ลดทุกก้าว (<code>energy -= 1</code>) และลดเร็วขึ้นเมื่อชน (<code>just_hit</code>), ขี้เกียจ (<code>move==0, turn==0</code>), ถอยหลัง/หมุนแรง (<code>move&lt;0</code> หรือ <code>|turn|&gt;30</code>)</li>
+          <li><strong>ฟื้นพลัง &amp; ตาย:</strong> กินอาหาร (<code>just_eat</code>) ได้พลังเพิ่ม (อาหารมีจำกัด สุ่มเกิดใหม่) เมื่อ <code>energy &lt; 0</code> จะตาย → สุ่มพ่อแม่ที่รอดอยู่ 2 ตัวไม่ซ้ำกันทำ Crossover+Mutation เกิดใหม่พร้อม <code>energy += 300</code></li>
+          <li><strong>เกณฑ์จบ &amp; การวัดผล:</strong> รันจนครบ <code>max_tick = 100000</code> | <strong>Learning Curve</strong> = จำนวนหุ่นยนต์ที่ตายต่อช่วงเวลา (ควรลดลง) | <strong>คำตอบสุดท้าย</strong> = หุ่นยนต์ที่ <strong>Energy สูงสุด</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECTURE 4 -->
+  <section class="chapter page-break">
+    <div class="chapter-title">
+      <span>บทที่ 4: Artificial Neural Networks (ANN)</span>
+      <span class="badge b-calc">คำนวณหนัก + อธิบาย</span>
+    </div>
+    <h3>1. สูตรตาราง Single-Layer Perceptron (ตรงกับไฟล์ตัวอย่างข้อสอบจริง AML example ANN exam 2026.pdf!)</h3>
+    <div class="formula-box">
+      1) Net Input:      z = Σ(w_i · x_i) − Θ<br>
+      2) Output (Step):  ŷ = 1  ถ้า z ≥ 0  |  ŷ = 0  ถ้า z &lt; 0<br>
+      3) Error:          ε = y − ŷ   (ค่าที่เป็นไปได้คือ 0, +1, −1)<br>
+      4) Weight Update:  Δw_i = α · (y − ŷ) · x_i   →   w_i(new) = w_i(old) + Δw_i<br>
+      5) Threshold:      ΔΘ   = −α · (y − ŷ)        →   Θ(new)   = Θ(old) + ΔΘ<br>
+      6) เงื่อนไขหยุด:    หยุดเมื่อผ่านครบ 1 Epoch เต็ม (ทุกแถว) โดยที่ ε = 0 ทุกแถว!
+    </div>
+    <div class="trap-box">
+      <strong>จุดตายอันดับ 1 ของข้อสอบ ANN:</strong> เครื่องหมายของ Threshold Update คือ <strong>ลบ (−α(y − ŷ))</strong>! ถ้า ε = +1 ค่า Θ ต้อง<strong>ลดลง</strong>, ถ้า ε = −1 ค่า Θ ต้อง<strong>เพิ่มขึ้น</strong> (จำง่าย ๆ: ถ้าทำนายน้อยไป y=1, ŷ=0 ต้องลดเกณฑ์ Θ ลงให้ผ่านง่ายขึ้น)
+    </div>
+
+    <h3>2. สูตร Backpropagation (MLP + Sigmoid)</h3>
+    <div class="formula-box">
+      Sigmoid:        o_u = σ(net_u) = 1 / (1 + e^(−net_u))     [อนุพันธ์: σ'(x) = σ(x)(1 − σ(x))]<br>
+      Output Unit k:  δ_k = o_k · (1 − o_k) · (t_k − o_k)<br>
+      Hidden Unit h:  δ_h = o_h · (1 − o_h) · Σ_{k ∈ outputs} (w_{h,k} · δ_k)<br>
+      Weight Update:  Δw_{i,j}(n) = η · δ_j · x_{i,j} + α_momentum · Δw_{i,j}(n−1)<br>
+                      w_{i,j} ← w_{i,j} + Δw_{i,j}(n)
+    </div>
+
+    <h3>3. พาร์ตอธิบายที่ออกสอบบ่อย</h3>
+    <div class="grid-2">
+      <div>
+        <ul>
+          <li><strong>Brain vs. Computer:</strong> สมองมี ~100,000 ล้านนิวรอน, 1,000 สัญญาณ/วิ, ประมวลผลขนาน, Fault-tolerant, ความจำกระจาย (เรียนด้วยการเปลี่ยนโครงสร้าง), กินไฟต่ำ, เก่งงานมี Noise | คอมพิวเตอร์ทำงานลำดับ (Sequential), เร็ว >3000 MHz, ความจำรวมศูนย์, เก่งคณิตศาสตร์</li>
+          <li><strong>Biological Neuron:</strong> Dendrites (รับ), Soma (ตัวเซลล์), Axon (ส่งออก มี Myelin sheath ลด noise), Synapse (จุดเชื่อม) | Resting potential −70 ถึง −100 mV | Action potential +30 mV | Refractory period ~1 ms</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><strong>Linear Separability:</strong> SLP สร้างเส้นแบ่งเป็นไฮเปอร์เพลน แก้ AND/OR ได้แต่ <strong>แก้ XOR ไม่ได้</strong> ต้องใช้ MLP (Hidden layer แปลงพื้นที่อินพุตให้แยกด้วยเส้นตรงได้) — 1 Hidden layer ประมาณฟังก์ชันต่อเนื่องมีขอบเขตได้หมด; 2 Hidden layers ประมาณได้ทุกฟังก์ชัน</li>
+          <li><strong>Margin (d_min):</strong> ตัวจำแนกที่ดีกว่ามีระยะห่างน้อยสุดจากจุดข้อมูลถึงเส้นแบ่งใหญ่กว่า</li>
+          <li><strong>Gradient Descent:</strong> ข้อเสียคือ <strong>ติด Local Minima</strong> (แก้ด้วย Momentum, Stochastic GD, สุ่มเริ่มต้นหลายรอบ) | Learning rate สูงเกินไป → แกว่งไม่ลู่เข้า (Oscillation)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECTURE 5 -->
+  <section class="chapter">
+    <div class="chapter-title">
+      <span>บทที่ 5: Decision Making Under Uncertainty (Decision Networks &amp; MDP)</span>
+      <span class="badge b-calc">คำนวณหนัก + อธิบาย</span>
+    </div>
+    <h3>1. Expected Utility (MEU) &amp; Value of Perfect Information (VPI)</h3>
+    <div class="formula-box">
+      Expected Utility:  EU[A] = Σ_i P(x_i | A) · U(x_i)   (ถ้ามีต้นทุนให้ลบออก)   |   MEU = max_a EU(a)<br>
+      VPI(X):            VPI(X) = [ Σ_k P(x_k | E) · EU(α_{x_k} | x_k, E) ] − EU(α | E)
+    </div>
+    <p style="margin:4px 0;"><strong>ขั้นตอนคำนวณ VPI (โจทย์ Umbrella):</strong> (1) หา MEU ตอนไร้ข้อมูล [=20] → (2) ใช้ <strong>Bayes' Rule</strong> กลับ P(F|R) เป็น P(R|F) และหา P(F) → (3) หา MEU ของแต่ละผลพยากรณ์ [Rainy: −17.5, ~Rainy: 60] → (4) ถ่วงน้ำหนักแล้วลบของเดิม: (0.4)(−17.5) + (0.6)(60) − 20 = <strong>9</strong></p>
+
+    <h3>2. MDP กริดหุ่นยนต์ 4×3, สมการ Bellman, Value Iteration &amp; Policy Iteration</h3>
+    <div class="formula-box">
+      Transition (4×3 Grid): ทิศตั้งใจ = 0.8 | เฉซ้ายตั้งฉาก = 0.1 | เฉขวาตั้งฉาก = 0.1 (ชนกำแพง/สิ่งกีดขวาง = อยู่ช่องเดิม!)<br>
+      Terminal States: [4,3] = +1,  [4,2] = −1   |   Step Reward: R(i) = −1/25 = −0.04<br>
+      Bellman / Value Iteration:   U_{t+1}(i) ← R(i) + γ · max_a Σ_k P(k | a, i) · U_t(k)   (เริ่ม U_0 = 0 สำหรับ non-terminal)<br>
+      Optimal Policy Extraction:   Π*(i) = argmax_a Σ_k P(k | a, i) · U(k)<br>
+      Policy Iteration:            วน 2 ขั้นจน Π' = Π:  (1) Policy Evaluation: U_{t+1}(i) ← R(i) + γ Σ_k P(k | Π(i), i) U_t(k)  →  (2) Policy Improvement: หา Π'(i) ด้วย argmax_a
+    </div>
+
+    <h3>3. พาร์ตอธิบายที่ออกสอบบ่อย</h3>
+    <ul>
+      <li><strong>Decision Networks (Influence Diagrams):</strong> โหนด 3 แบบ — <strong>Chance</strong> (วงรี = ตัวแปรสุ่ม), <strong>Decision</strong> (สี่เหลี่ยมผืนผ้า = การกระทำ), <strong>Utility</strong> (สี่เหลี่ยมข้าวหลามตัด = ค่าอรรถประโยชน์)</li>
+      <li><strong>Finite vs. Infinite Horizon:</strong> Finite (จำกัด N ก้าว) → Policy เป็น <strong>Nonstationary</strong> (เปลี่ยนตามเวลาที่เหลือ) | Infinite → Policy เป็น <strong>Stationary</strong> (ขึ้นกับสถานะปัจจุบันอย่างเดียว ใช้ γ ไม่ให้ลู่ออก)</li>
+      <li><strong>Markov Property:</strong> P(s'|s,a) ขึ้นกับสถานะปัจจุบัน s เท่านั้น ไม่ขึ้นกับอดีต | <strong>Action Sequence (Open-loop)</strong> vs <strong>Policy Π (Closed-loop)</strong> | <strong>POMDP:</strong> ไม่รู้สถานะจริง ใช้ <strong>Belief State b</strong> (การแจกแจงความน่าจะเป็นเหนือทุกสถานะ)</li>
+    </ul>
+  </section>
+
+  <!-- LECTURE 6 -->
+  <section class="chapter page-break">
+    <div class="chapter-title">
+      <span>บทที่ 6: Reinforcement Learning &amp; Q-Learning</span>
+      <span class="badge b-calc">คำนวณหนัก + อธิบาย</span>
+    </div>
+    <h3>1. สูตร Q-Learning และวิธีไล่ตาราง (ตามไฟล์ RL Example Steps 2021.pdf)</h3>
+    <div class="formula-box">
+      Q(s_t, a_t) ← Q(s_t, a_t) + α · [ r_{t+1} + γ · max_a Q(s_{t+1}, a) − Q(s_t, a_t) ]<br>
+      (รูปเทียบเท่า:  Q(s,a) = (1 − α)·Q(s,a) + α·(r + γ · max_{a'} Q(s', a')) )
+    </div>
+    <div class="trap-box">
+      <strong>กฎเหล็ก 3 ข้อเวลาไล่ตาราง Q-Learning ในห้องสอบ:</strong><br>
+      1) เช็กให้แม่นว่าจากสถานะ s_t ทำ a_t แล้วไปลงสถานะปลายทาง <strong>s_{t+1}</strong> ช่องไหน และได้รางวัล <strong>r_{t+1}</strong> เท่าไร<br>
+      2) ค่า <strong>max_a Q(s_{t+1}, a)</strong> ต้องดึงมาจาก <strong>แถวก่อนหน้าทันที</strong> (ถ้าค่าใน s_{t+1} มีทั้งบวกและลบ ให้เลือกตัวมากสุด อย่าลืมว่า 0 มากกว่าค่าติดลบ!)<br>
+      3) อัปเดต <strong>เฉพาะช่อง Q(s_t, a_t) ช่องเดียว</strong> แล้วคัดลอกค่า Q ช่องอื่นทุกช่องลงมาเหมือนเดิม
+    </div>
+    <h3>2. พาร์ตอธิบายที่ออกสอบบ่อย</h3>
+    <ul>
+      <li><strong>MDP vs. RL:</strong> MDP รู้โมเดล T(s,a), R(s) ล่วงหน้า | RL ไม่รู้สภาพแวดล้อม (<strong>Model-free</strong>) เรียนรู้จากการลองผิดลองถูก</li>
+      <li><strong>Credit Assignment Problem:</strong> การสืบย้อนกลับว่าการกระทำไหนในอดีตที่เป็นต้นเหตุของรางวัล/บทลงโทษที่ได้รับภายหลัง</li>
+      <li><strong>Exploration vs. Exploitation (ε-greedy):</strong> Exploration (สุ่มลอง เช่น 10%) เพื่อค้นหาทางใหม่ที่ดีกว่า | Exploitation (เลือก max Q เช่น 90%) เพื่อเก็บเกี่ยวรางวัลสูงสุดจากความรู้ที่มี</li>
+      <li><strong>บทบาท α และ γ:</strong> α ∈ (0,1) คือ Learning rate คุมความเร็วการปรับค่า | γ ∈ (0,1) คือ Discount factor ป้องกันค่าลู่ออกและทำให้เลือกทางที่สั้นกว่า</li>
+      <li><strong>ข้อจำกัดของ Table-based Q-Learning:</strong> ทำ Generalization กับสถานะที่ไม่เคยเจอไม่ได้ ต้องใช้ Function Approximation f(s)</li>
+    </ul>
+  </section>
+
+  <!-- LECTURE 7 -->
+  <section class="chapter">
+    <div class="chapter-title">
+      <span>บทที่ 7: Naïve Bayes Classifier</span>
+      <span class="badge b-both">คำนวณ + อธิบาย</span>
+    </div>
+    <h3>1. สูตรคำนวณทั้ง 3 กรณี (Discrete, Zero-Probability, Continuous)</h3>
+    <div class="formula-box">
+      1) กฎ MAP (ไม่ต้องหารด้วย P(X)):   c* = argmax_c [ P(c) · Π_{j=1..n} P(x_j | c) ]<br>
+      2) แก้ Zero Probability (m-Estimate):  P̂(X_j = a_{jk} | C = c_i) = (n_c + m·p) / (n + m)<br>
+         โดย n_c = จำนวนที่ X_j=a_{jk} ในคลาส c_i,  n = จำนวนทั้งหมดในคลาส c_i,  p = 1/t (t = จำนวนค่าที่เป็นไปได้ของ X_j),  m ≥ 1<br>
+      3) ฟีเจอร์ตัวเลขต่อเนื่อง (Gaussian NB):  P̂(X_j | C = c_i) = [ 1 / (√(2π) · σ_{ji}) ] · exp( −(X_j − μ_{ji})² / (2·σ_{ji}²) )
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3>ตัวอย่าง Play Tennis (14 วัน: Yes 9, No 5)</h3>
+        <p style="margin:4px 0;">ทดสอบ <code>(Sunny, Cool, High, Strong)</code>:</p>
+        <ul>
+          <li><strong>Yes:</strong> (2/9)(3/9)(3/9)(3/9)(9/14) = <strong>0.0053</strong></li>
+          <li><strong>No:</strong> (3/5)(1/5)(4/5)(3/5)(5/14) = <strong>0.0206</strong> → ทำนาย <strong>No</strong></li>
+        </ul>
+      </div>
+      <div>
+        <h3>พาร์ตอธิบายที่ออกสอบบ่อย</h3>
+        <ul>
+          <li><strong>Classifier 3 แนวทาง:</strong> (a) Direct rule: k-NN, Decision Tree, Perceptron, SVM [Discriminative] | (b) โมเดล P(C|X): MLP | (c) โมเดล P(X|C): <strong>Naïve Bayes [Generative]</strong></li>
+          <li><strong>Conditional Independence:</strong> สมมติฟีเจอร์เป็นอิสระกันเมื่อรู้คลาส C (แม้ในโลกจริงไม่เป็นอิสระแต่ยังแม่นยำมาก เทรนเร็ว ใช้กรองสแปม/Ensemble ดี)</li>
+          <li><strong>Zero Probability Problem:</strong> ถ้าฟีเจอร์ไม่เคยเกิดในคลาส c_i เลย ค่า 0 จะล้างผลคูณทั้งหมดเป็น 0 → แก้ด้วย <strong>m-estimate</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

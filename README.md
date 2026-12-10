@@ -21,6 +21,8 @@ Course workspace for **CPE494 Special Topic IV: Applied Machine Learning** (Seme
 | `lecture/Lecture 5_Decision Making/` | Decision-making under uncertainty slides and spreadsheet exercises. |
 | `lecture/Lecture 6_Reinforcement Learning/` | Q-learning lecture notes, examples, and PDF exports. |
 | `lecture/Lecture 7_Naïve Bayes Classifier/` | Naïve Bayes lecture PDF and PowerPoint. |
+| `lecture/CPE494_AppliedMachineLearning/CPE494_Lecture/` | Consolidated PDF copies of the nine lecture topics for review. The topic folders above remain the main course archive. |
+| `lecture/preparation/` | Supplemental exam-preparation guides, practice papers, and selected lecture examples. |
 | `tmp/pdfs/` | Local preview images extracted while reviewing PDFs; generated previews are ignored. |
 
 ## Cross-platform migration setup
@@ -274,7 +276,8 @@ kept here, and Lecture 7 materials are in
 The runnable Naïve Bayes implementation is on the separate
 [`assignment-7-nb` branch](https://github.com/Palapluem/cpe-aml/tree/assignment-7-nb/asm-7_PyNBSimbot).
 Its [guide](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/README.md)
-covers the controller, recorded histories, setup, and evaluation. The latest
-stability study reports paired simulator results and remaining collision cases.
-The source of part of the earlier training history remains to be confirmed
-against the assignment's data requirement.
+covers the controller, recorded histories, setup, evaluation, and known limits.
+The current policy still repeats poses in fresh scenes; the tested data and
+prior adjustments did not remove the loops without a substantial performance
+trade-off. The README also documents the remaining training-history provenance
+question against the assignment's data requirement.
