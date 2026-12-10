@@ -1,0 +1,8 @@
+# Keep training histories byte-identical across platforms for recorded hashes.
+data/*.csv -text whitespace=cr-at-eol
+data/sessions/*.csv -text whitespace=cr-at-eol
+data/auto_sessions/*.csv -text whitespace=cr-at-eol
+evidence/stability/*.csv -text whitespace=cr-at-eol
+evidence/stability/*.csv.gz -text
+.gitignore whitespace=cr-at-eol
+*.py whitespace=cr-at-eol

@@ -4,6 +4,10 @@
 
 งานนี้ใช้ categorical Naïve Bayes ตามใบงาน: อ่าน IR 8 ค่าและ smell 1 ค่า, แปลงเป็น bin, คำนวณ prior/CPT ด้วย lecture m-estimate `m=1`, แล้วเลือก MAP จาก 4 actions โดยตรงทุก tick ไม่มี memory หรือ recovery override ใน controller
 
+## โค้ดสำหรับให้ TA รีวิว
+
+สำเนาสาธารณะของ source, simulator, tests และข้อมูลฝึกที่จำเป็นอยู่ใน [implementation snapshot](implementation/README.md) คัดจาก cpe-aml branch `assignment-7-nb` commit `6129e9a`; repo cpe-aml ยังคงเป็น private.
+
 ## ชุดข้อมูล
 
 `data/history_all.csv` มี **15,640 แถว** จาก A4 **14,652** แถวและ manual A7 **988** แถว; action counts F/B/L/R = **9,323/1,250/2,426/2,641**. SHA-256: `0302ccca047280e021d445fdfc2f9e3d37d60eed543fd1bdeb0e442605b11d9a`.
@@ -20,7 +24,7 @@
 
 จึงคง `history_all.csv` เดิมไว้. หลักฐานยังไม่รองรับการอ้างว่าได้ 40 foods หรือเทียบเท่าคลิปตัวอย่าง; ใบงานไม่ได้กำหนดจำนวนอาหารขั้นต่ำเป็นตัวเลข และคลิปไม่มี seeds หรือ training histories สำหรับเทียบแบบจับคู่.
 
-รายละเอียดการทดลองและข้อจำกัดอยู่ใน [โค้ด README](../cpe-aml/asm-7_PyNBSimbot/README.md) และ [บันทึกแผน](PLAN.md).
+รายละเอียดการทดลองและข้อจำกัดอยู่ใน [README ของ source snapshot](implementation/README.md) และ [บันทึกแผน](PLAN.md).
 
 ## Verification
 
