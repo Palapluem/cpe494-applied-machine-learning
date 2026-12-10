@@ -1,9 +1,29 @@
 # Assignment 7 · Naïve Bayes
 
-The assignment uses eight IR readings and one smell-bearing input, categorical conditional probability tables, and direct maximum a posteriori (MAP) selection among forward, backward, left, and right. The PDF diagram places the central smell sector at **±10°**. The course folder calls this Assignment 7; the PDF cover says Assignment 8.
+อัปเดต 10 ธันวาคม 2026 · โฟลเดอร์รายวิชาเรียก Assignment 7 ส่วนปก PDF ใช้ชื่อ Assignment 8
 
-The implementation, simulator, training history, and platform instructions are in the [cpe-aml Assignment 7 branch](https://github.com/Palapluem/cpe-aml/tree/assignment-7-nb/asm-7_PyNBSimbot). It uses the assignment's four WASD command pairs, empirical class priors, categorical likelihoods, and Laplace smoothing `α = 1`. Every movement command in the runner is the highest-scoring Naïve Bayes action; there is no steering override.
+งานนี้ใช้ categorical Naïve Bayes ตามใบงาน: อ่าน IR 8 ค่าและ smell 1 ค่า, แปลงเป็น bin, คำนวณ prior/CPT ด้วย lecture m-estimate `m=1`, แล้วเลือก MAP จาก 4 actions โดยตรงทุก tick ไม่มี memory หรือ recovery override ใน controller
 
-The current history contains **14,652 records from the previous assignment** and **988 manually recorded Assignment 7 actions**. On 40 paired simulator scenes × 5,000 actions, the assignment-faithful MAP runner collected **1 food** and recorded **39,647 collisions**; 25 scenes remained stationary for at least 1,000 actions. A smoothing screen (`α = 0.1–10`) on 12 new scenes produced the same trajectory at every value, so the lecture's `α = 1` remains appropriate. This is a real performance limitation of the current data/model and is not hidden by earlier hybrid recovery results. More verified, varied WASD demonstrations are needed before claiming reliable food seeking.
+## ชุดข้อมูล
 
-See the [implementation README](https://github.com/Palapluem/cpe-aml/blob/assignment-7-nb/asm-7_PyNBSimbot/README.md) for commands and the [research and evaluation plan](PLAN.md) for the work history and detailed evidence.
+`data/history_all.csv` มี **15,640 แถว** จาก A4 **14,652** แถวและ manual A7 **988** แถว; action counts F/B/L/R = **9,323/1,250/2,426/2,641**. SHA-256: `0302ccca047280e021d445fdfc2f9e3d37d60eed543fd1bdeb0e442605b11d9a`.
+
+ใช้ sensor ครบทั้ง 9 ช่องและ action pairs ตามใบงาน. Smell bin ตรงกลางมีความกว้าง **20° (−10° ถึง +10°)** ตามภาพโจทย์; แก้ encoder และเพิ่ม boundary checks แล้ว.
+
+## ผลตรวจล่าสุด
+
+ทดสอบแบบจับคู่ 20 ฉากใหม่ × 5,000 actions (รวม **100,000 actions**) บน simulator ต้นฉบับ: history ปัจจุบันได้ **1 food / 9,895 collisions**. พบ pose cycle 20/20 ฉาก และ stationary tail อย่างน้อยครึ่งรอบ 12/20 ฉาก.
+
+ตรวจ sensitivity เพิ่มด้วย A7 environment (Python 3.11 / Kivy 2.3.2) และ smell bin ±10°: `m=1, 2, 3, 5` ให้ผลเหมือนกันที่ 1 food / 0 collisions ใน 12 ฉาก × 3,000 actions; พบวงวน 12/12 ฉาก. A4-only history ก็ให้ผลเหมือน A4+A7 ในชุดฉากนี้. ปรับ prior exponent เป็น 0.5 แล้วอาหารเพิ่ม 2→8 แต่ชนเพิ่ม 4,926→9,900 และวงวนแย่ลง จึงไม่เลือกใช้.
+
+ข้อมูลครู sensor-guided จาก A7 ทำได้ 77 foods / 0 collisions ใน 12,000 actions แต่ครูมี temporal memory ซึ่ง controller NB ไม่มี. เมื่อนำเฉพาะ state ที่มี action label สอดคล้องกันมาฝึก ผล pilot ยังไม่ผ่าน: เลือกหนึ่งแถวต่อ state แล้วผลอาหาร/ชนไม่เปลี่ยน; ใช้ทุกแถวที่สอดคล้องกันได้ 5 foods แต่ชนเพิ่มจาก 2,953 เป็น 8,355 ในชุดพัฒนา 8 ฉาก. การแปลง output จาก A5 ANN เป็น actions ของ A7 ก็ไม่ช่วยและถูกตัดออก.
+
+จึงคง `history_all.csv` เดิมไว้. หลักฐานยังไม่รองรับการอ้างว่าได้ 40 foods หรือเทียบเท่าคลิปตัวอย่าง; ใบงานไม่ได้กำหนดจำนวนอาหารขั้นต่ำเป็นตัวเลข และคลิปไม่มี seeds หรือ training histories สำหรับเทียบแบบจับคู่.
+
+รายละเอียดการทดลองและข้อจำกัดอยู่ใน [โค้ด README](../cpe-aml/asm-7_PyNBSimbot/README.md) และ [บันทึกแผน](PLAN.md).
+
+## Verification
+
+- `.venv/bin/python -m unittest discover -s tests -v` — **81 tests passed**.
+- `.venv/bin/python -m compileall -q assignmentNB.py collect_history.py combine_histories.py evaluate_live.py evaluate_offline.py motion_metrics.py naive_bayes.py pysimbotlib tests`.
+- Headless paired evaluation ran on macOS / Python 3.11 / Kivy 2.3.2. Windows GUI has not been verified.
