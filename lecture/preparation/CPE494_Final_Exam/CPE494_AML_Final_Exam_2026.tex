@@ -1,0 +1,488 @@
+% Compile with XeLaTeX. Keep the figures directory beside this file.
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{fontspec,amsmath,graphicx,tikz,enumitem}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdftitle={CPE494 Applied Machine Learning Final Exam 2026}]{hyperref}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  % Fontspec already loads Latin Modern from the TeX distribution.
+  \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{}}
+\let\coverfont\rmfamily
+% TH Sarabun New has a smaller Latin cap height than Times New Roman.
+% Scale the glyphs while keeping the baselines of the CPE334 cover.
+\newcommand{\coverfontsize}[2]{%
+  \fontsize{\fpeval{0.82*(#1)}pt}{#2pt}\selectfont}
+\newcommand{\coveritem}[2]{%
+  \hangindent=4.5mm\noindent\makebox[4.5mm][l]{#1.}#2\par}
+\usetikzlibrary{arrows.meta,calc}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\setlength{\fboxsep}{2mm}
+\setlength{\fboxrule}{0.4pt}
+\setlist[itemize]{leftmargin=15mm,itemsep=0pt,topsep=2pt,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{22pt}
+\setlength{\headsep}{5mm}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[C]{%
+  \rmfamily\fontsize{10.5bp}{12bp}\selectfont\color{black}%
+  \makebox[\textwidth][s]{%
+  Name: \rule{82mm}{0.35pt}\hfill
+    Student ID: \rule{24mm}{0.35pt}\hfill
+    Year: \rule{16mm}{0.35pt}}}
+\newcommand{\examfooter}[1]{%
+  {\rmfamily\itshape\fontsize{11.5bp}{14bp}\selectfont #1}}
+\fancyfoot[L]{\examfooter{CPE494/CPE643 Applied Machine Learning Final Exam 1/2026}}
+\fancyfoot[R]{\examfooter{Page \thepage/\pageref*{exam:last-page} \textbar{} \textup{\textbf{A1}}}}
+\newcommand{\answerpage}{\null\clearpage}
+\newcommand{\question}[2]{\leavevmode\llap{\textbf{#1.}\hspace{2.3mm}}\textbf{[#2]}}
+\definecolor{sourceblue}{HTML}{315F88}
+\definecolor{sourcered}{HTML}{A14C4E}
+\definecolor{readingblue}{HTML}{2E64A2}
+\definecolor{tableband}{HTML}{D2EAF1}
+\definecolor{tableline}{HTML}{4BACC6}
+\definecolor{examgray}{HTML}{D1D5D9}
+\definecolor{examlightgray}{HTML}{E8EAEC}
+\newcommand{\sensor}[1]{{\color{sourceblue}#1}}
+\newcommand{\doorposition}[1]{{\color{sourcered}#1}}
+
+\begin{document}
+\newgeometry{top=.45cm,bottom=1cm,left=1cm,right=1cm}
+\pagenumbering{roman}
+{\coverfont\linespread{1}\selectfont\setlength{\parskip}{0pt}
+\thispagestyle{empty}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+  every node/.style={inner sep=0pt}]
+  % CPE334 cover geometry is retained; only the course and exam details differ.
+  \draw[line width=.8pt] (10.136,13.946) rectangle (78.136,38.946);
+  \node[anchor=base,font=\bfseries\coverfontsize{18}{21}]
+    at (44.136,21.727) {\uline{Exam Publication}};
+  \foreach \x in {14.3,42.4}{\draw[line width=.8pt] (\x,28.5) rectangle ++(6.2,6.2);}
+  % Reproduce the mark in the CPE334 template.
+  \draw[line width=.8pt] (43.3,29.4)--(47.7,33.8)
+    (43.3,33.8)--(47.7,29.4);
+  \node[anchor=base west,font=\coverfontsize{16}{20}]
+    at (22.1,33.257) {Allowed};
+  \node[anchor=base west,font=\coverfontsize{16}{20}]
+    at (50.2,33.257) {Not Allowed};
+  \node[anchor=north] at (105,13.946)
+    {\includegraphics[width=25mm]{figures/KMUTT_Logo.pdf}};
+
+  \begin{scope}[every node/.style={anchor=base west,inner sep=0pt,
+    font=\coverfontsize{24}{28}}]
+    \node at (135.251,21.111)
+      {\makebox[64.5mm][l]{\textbf{Seat No.}\ \leaders\hrule height .5pt\hfill\kern0pt}};
+    \node at (135.251,33.484) {\textbf{\uline{Exam Date}}};
+    \node[font=\coverfontsize{25}{29}] at (135.251,43.325) {11 December 2026};
+    \node at (135.251,55.697) {\textbf{\uline{Exam Time}}};
+    \node[font=\coverfontsize{24.5}{28}] at (135.251,65.538) {18:00\textendash24:00 (6 hours)};
+    \node at (135.251,77.91) {\textbf{\uline{Student Group}}};
+    \node[font=\coverfontsize{22}{26}] at (146.633,88.432) {Undergraduate};
+    \node[font=\coverfontsize{22}{26}] at (146.633,99.117) {Graduate};
+    \node[font=\coverfontsize{20}{24}] at (135.251,111.489)
+      {\textbf{\uline{Exam Set (Optional)}} : A1};
+  \end{scope}
+  \foreach \y in {82.1,92.785}{
+    \draw[line width=.8pt] (135.251,\y) rectangle ++(9.3,9.3);
+    \draw[line width=.8pt]
+      (136.15,{\y+.9})--(143.65,{\y+8.4})
+      (136.15,{\y+8.4})--(143.65,{\y+.9});
+  }
+
+  \node[anchor=base west,font=\bfseries\coverfontsize{24}{28}]
+    at (10,47.185) {\uline{Course}};
+  % Keep the long course code inside the left column without shrinking its height.
+  \node[anchor=base west] at (6.35,66.854)
+    {\scalebox{1}[1.12]{\resizebox{121mm}{!}{\bfseries\coverfontsize{76}{82} CPE494/CPE643}}};
+  \node[anchor=base west] at (7.5,85.468)
+    {\coverfontsize{36}{43} Applied};
+  \node[anchor=base west] at (7.5,98.0)
+    {\coverfontsize{36}{43} Machine Learning};
+  \draw[line width=.8pt] (10,122.07) rectangle (200,144.85);
+  \begin{scope}[every node/.style={anchor=base west,inner sep=0pt,
+    font=\bfseries\coverfontsize{20}{26}}]
+    \node at (13,130.716)
+      {\makebox[112mm][l]{Name: \leaders\hrule height .35pt\hfill\kern0pt}
+       \hspace{4mm}\makebox[67mm][l]{Student ID: \leaders\hrule height .35pt\hfill\kern0pt}};
+    \node at (13,139.854)
+      {\makebox[112mm][l]{Department / Major: \leaders\hrule height .35pt\hfill\kern0pt}
+       \hspace{4mm}\makebox[67mm][l]{Year: \leaders\hrule height .35pt\hfill\kern0pt}};
+  \end{scope}
+
+  \node[anchor=base west,font=\bfseries\coverfontsize{17}{21}]
+    at (10,154.598) {\uline{Instructions}};
+  \node[anchor=base west] at (51,154.598)
+    {\parbox[t]{148.5mm}{\coverfontsize{17}{20.5}\raggedright
+      \coveritem{1}{There are \textbf{7 questions}. The total score is \textbf{140~points}. The exam has \textbf{11~pages}, including the cover.}
+      {\leftskip=4.5mm
+      \textendash\ Please answer all questions.\par
+      \textendash\ The answers must be written in the spaces provided.\par
+      \textbf{\uline{Please read every question carefully before answering.}}\par}
+      \vspace{.6mm}
+      \coveritem{2}{Please write your Name, Student ID, and Year on every page.}
+      \vspace{.6mm}
+      \coveritem{3}{You may use a pencil, blue ink, or black ink.}
+      \vspace{.6mm}
+      \coveritem{4}{Electronic devices are not allowed.}}};
+
+  \node[anchor=base west,font=\bfseries\coverfontsize{17}{21}]
+    at (10,214.74) {\uline{Exam Conditions}};
+  \node[anchor=base west] at (51,214.74)
+    {\parbox[t]{148.5mm}{\coverfontsize{17}{20.5}\raggedright
+      \coveritem{1}{This is an open book exam.}
+      \vspace{.8mm}
+      \coveritem{2}{Only printed or handwritten paper materials are permitted.}}};
+
+  \node[anchor=base,font=\coverfontsize{16}{20}]
+    at (105,247.186)
+    {* This examination has been approved by the Department of Computer Engineering. *};
+  \draw[line width=.8pt] (12.355,252.295) rectangle (102.355,282.295);
+  \draw[line width=.8pt] (107.645,252.295) rectangle (197.645,282.295);
+  \node[anchor=base,font=\bfseries\coverfontsize{16}{20}]
+    at (57.355,260.174) {\uline{Department Chair}};
+  \node[anchor=center,font=\coverfontsize{18}{21}]
+    at (57.355,268.5) {Asst. Prof. Dr. Santitham Prom-On};
+  \node[anchor=center,font=\coverfontsize{16}{20}]
+    at (57.355,276.5) {Phone: 02-470-9373};
+  \node[anchor=base,font=\bfseries\coverfontsize{16}{20}]
+    at (152.645,260.174) {\uline{Instructor / Examination Author}};
+  \node[anchor=center,font=\coverfontsize{18}{21}]
+    at (152.645,268.5) {Asst. Prof. Dr. Jumpol Polvichai};
+  \node[anchor=center,font=\coverfontsize{16}{20}]
+    at (152.645,276.5) {Phone: 02-470-9216};
+\end{scope}
+\end{tikzpicture}
+}
+\clearpage
+\restoregeometry
+\pagenumbering{arabic}
+% Q1
+\question{1}{FUZZY LOGIC CONTROL} \textbf{\uline{Please design a fuzzy control system in detail}} this system is used for controlling \textit{the automatic sliding glass door} as shown in a picture below. (20 points)
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=Latex]
+  \path[use as bounding box] (0,0) rectangle (153,97);
+  % Entrance, overhead fascia and stationary side panes.
+  \fill[gray!7] (2,22) rectangle (151,92);
+  \draw[line width=.9pt] (35,22) -- (2,22) -- (2,92) -- (151,92) -- (151,22) -- (117,22);
+  \draw[line width=.8pt] (2,86) -- (151,86);
+  \draw[line width=.65pt] (10,22) -- (10,86) (143,22) -- (143,86);
+  \node[font=\sffamily\bfseries\large] at (76.5,89) {711};
+  % Moving panels and glass inserts.
+  \foreach \x in {35,87}{
+    \filldraw[fill=gray!12,line width=.8pt] (\x,21) rectangle ++(30,50);
+    \draw[line width=.55pt] (\x+3,25) rectangle ++(24,42);
+  }
+  \foreach \x/\y in {43/56,43/34}{
+    \draw[gray!64,line width=.65pt] (\x,\y) -- ++(8,6)
+       (\x+2,\y) -- ++(7,5);
+  }
+  \foreach \x/\y in {96/62,96/41}{
+    \draw[gray!64,line width=.65pt] (\x,\y) -- ++(8,-6)
+       (\x+2,\y) -- ++(7,-5);
+  }
+  % Motor housing, control details and sensor.
+  \draw[gray!45] (24,72) -- (24,59) -- (21,59) -- (21,47) -- (26,47);
+  \draw[gray!45] (32,72) -- (32,56) -- (29,56) -- (29,43) -- (26,43);
+  \draw[gray!65] (22,54) rectangle (26,57);
+  \fill[sourceblue!72!black] (22,45) rectangle (26,48.4);
+  \filldraw[fill=gray!16,line width=.85pt]
+    (23,72) -- (130,72) -- (130,78.5) -- (129,80) --
+    (24,80) -- (23,78.5) -- cycle;
+  \draw[line width=.35pt] (23,77.4) -- (130,77.4);
+  \draw[gray!65,densely dashed] (82,74) rectangle (106,76.2)
+     (115,74) rectangle (125,76.2);
+  \fill (73.8,72.2) .. controls (75,71) and (78.3,70.6) .. (79.5,72.2)
+    .. controls (80,73.7) and (76.4,72.4) .. (73.8,72.2);
+  % Detection field and displacement.
+  \draw[densely dotted] (76.5,71) -- (43,20) (76.5,71) -- (110,20);
+  \draw[densely dotted] (76.5,14) ellipse (36 and 13);
+  \draw[dashed,line width=.7pt] (76.5,71) -- (76.5,11.3);
+  \draw[line width=.55pt] (87,20) -- (87,11.3);
+  \draw[->,line width=.8pt] (76.5,13.3) -- (87,13.3);
+  \node[font=\sffamily\bfseries,sourceblue] at (76.5,6.7) {Door Position (Dx)};
+\end{tikzpicture}
+\end{center}
+
+The main task is very simple.
+\begin{center}
+  {\large\bfseries\itshape\color{sourceblue}
+  “Let people walk through this door conveniently in and out by using\\
+  two infrared sensors to open and close the door automatically”}
+\end{center}
+The detail of the automatic sliding door is as follow\ldots
+\begin{itemize}
+\item There are two infrared sensors. The \sensor{front infrared sensor} (FIS) is located to detect people walking in and the \sensor{inside infrared sensor} (IIS) is located to detect people walking out. The sensors are capable of detecting any moving objects in front of it. \sensor{\textbf{\textit{The sensor normally returns the distance in meters of the nearest moving objects from 0 and up to 8 meters.}}}
+\item The sliding door is equipped with controllable motors that can open and close the two glass doors at the same time from \doorposition{shutting door at center position (Dx=0)} to \doorposition{open wide door at 2 meters (Dx=2)} from \doorposition{\textit{\textbf{the center to the left and right side} (totally \textbf{4 meters wide from left side to right side}).}}
+\end{itemize}
+\medskip
+When you have done with the design, please explain in detail what will be happen when the front infrared sensor and inside infrared sensor get these values; as {\color{readingblue}\textbf{\uline{\textcolor{sourcered}{(FIS, IIS)} = (350 cm., 250 cm.).}}}
+
+\clearpage
+% Two unruled pages reserved for the Q1 response.
+\answerpage
+\answerpage
+
+% Q2
+\question{2}{ARTIFICIAL NEURAL NETWORK} Consider a simple Neural Networks, as shown in the picture below; it has 3 binary input nodes, 1 binary output node. This kind of network uses an activation function as the threshold function, as an equation below\ldots\ (20 points)
+\vspace{3mm}
+\[
+\hat y=
+\begin{cases}
+0, & \displaystyle\sum_{i=1}^{n} w_i x_i-\Theta<0\\[2mm]
+1, & \displaystyle\sum_{i=1}^{n} w_i x_i-\Theta\geq 0
+\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=Latex,
+  terminal/.style={draw,fill=white,minimum size=4.6mm,inner sep=0pt,line width=.85pt},
+  threshold/.style={circle,draw,fill=white,minimum size=13mm,inner sep=1pt,align=center,line width=.65pt}]
+  \shade[rounded corners=7mm,top color=gray!5,bottom color=gray!37]
+    (0,0) rectangle (128,49);
+  \draw[rounded corners=7mm,line width=.8pt] (0,0) rectangle (128,49);
+  \node[terminal,label=left:{$\mathrm{X}_1$}] (x1) at (19,42) {};
+  \node[terminal,label=left:{$\mathrm{X}_2$}] (x2) at (19,25) {};
+  \node[terminal,label=left:{$\mathrm{X}_3$}] (x3) at (19,9) {};
+  \node[threshold] (t1) at (91,29) {{\scriptsize Threshold}\\$-\Theta_1$};
+  \node[threshold] (t2) at (91,12) {{\scriptsize Threshold}\\$-\Theta_2$};
+  \node[terminal,label=right:{$\hat y_1$}] (y1) at (115,29) {};
+  \node[terminal,label=right:{$\hat y_2$}] (y2) at (115,12) {};
+  \draw[->,line width=.62pt] (x1.east) -- node[pos=.4,above] {$\mathrm{W}_1$} (t1.160);
+  \draw[->,line width=.62pt] (x2.east) -- node[pos=.4,above] {$\mathrm{W}_2$} (t2.161);
+  \draw[->,line width=.62pt] (x3.east) -- node[pos=.34,above] {$\mathrm{W}_3$} (t1.199);
+  \draw[->,line width=.62pt] (x3.east) -- node[pos=.56,above] {$\mathrm{W}_4$} (t2.193);
+  \draw[->,line width=.62pt] (t1.east) -- (y1.west);
+  \draw[->,line width=.62pt] (t2.east) -- (y2.west);
+\end{tikzpicture}\\[1mm]
+By \quad $y$ = Desired Output \quad and \quad $\hat y$ = Network Output
+\end{center}
+
+\vspace{5mm}
+\textbf{\textit{Let define,}}
+\begin{itemize}
+\item At start, $w_2=0.2$, $w_1=w_3=w_4=0.0$ and $\Theta_1=\Theta_2=1.0$
+\item learning rate = 0.25
+\item the target function is defined by the following table
+\end{itemize}
+\vspace{-3mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y in {6,18}{\fill[tableband] (0,-\y) rectangle (90,-\y-6);}
+  \draw[tableline,line width=.7pt] (0,-6) -- (90,-6) (0,-30) -- (90,-30);
+  \foreach \x in {0,42,66,90}{\draw[line width=.5pt] (\x,0) -- (\x,-30);}
+  \foreach \head/\x in {x_1/7,x_2/21,x_3/35,y_1/54,y_2/78}{
+    \node[font=\small\bfseries] at (\x,-3) {$\mathbf{\head}$};
+  }
+  \foreach \row/\a/\b/\c/\d/\e in {1/1/0/1/0/0,2/0/1/1/1/1,3/0/0/0/0/1,4/1/1/0/0/1}{
+    \foreach \value/\x in {\a/7,\b/21,\c/35,\d/54,\e/78}{
+      \node[font=\itshape] at (\x,-6*\row-3) {\value};
+    }
+  }
+\end{tikzpicture}
+\end{center}
+
+\vspace{8mm}
+\textit{Please show steps} for adjusting weights of this network. \textbf{\textit{\uline{Use the following table for showing the details how all weights are updated until no change is found.}}}
+
+\clearpage
+% Q2 response grid. The surviving bottom strip shows continuous column rules.
+\noindent
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+  \fill[examgray] (0,0) rectangle (163.6,-12);
+  \draw[line width=.65pt] (0,0) rectangle (163.6,-230);
+  \draw[line width=.55pt] (0,-12) -- (163.6,-12);
+  \foreach \heading [count=\i from 0] in
+  {\#,$x_1$,$x_2$,$x_3$,$y_1$,$y_2$,$\hat y_1$,$\hat y_2$,
+   Error$_1$,Error$_2$,$\mathrm{W}_1$,$\Delta\mathrm{W}_1$,
+   $\mathrm{W}_2$,$\Delta\mathrm{W}_2$,$\mathrm{W}_3$,$\Delta\mathrm{W}_3$,
+   $\mathrm{W}_4$,$\Delta\mathrm{W}_4$,$\Theta_1$,$\Delta\Theta_1$,
+   $\Theta_2$,$\Delta\Theta_2$}{
+    \pgfmathsetmacro{\edge}{163.6*\i/22}
+    \pgfmathsetmacro{\colcenter}{163.6*(\i+.5)/22}
+    \ifnum\i>0
+      \draw[line width=.35pt] (\edge,0) -- (\edge,-230);
+    \fi
+    \ifnum\i<8
+      \node at (\colcenter,-6) {\heading};
+    \else
+      \node[rotate=90] at (\colcenter,-6) {\heading};
+    \fi
+  }
+  \draw[line width=.8pt] (0,0) rectangle ({163.6*8/22},-230);
+\end{tikzpicture}
+
+\clearpage
+% Q3
+\question{3}{NAÏVE BAYES CLASSIFIER} \textbf{There are many applications that Naïve Bayes Classifier can be applied as listed as follows\ldots}
+\begin{itemize}
+\item Navigation a mobile robot in a real maze automatically
+\item Recognition Thai characters in a fix size.
+\item Filtering junk mails
+\item Etc.
+\end{itemize}
+\smallskip
+\textbf{Please select one of above applications, and explain in some details about how to apply Naïve Bayes Classifier to the selected one. In addition, please describe what the advantages and disadvantages are.} (20 points)
+
+\clearpage
+% Q4
+\question{4}{FUNDAMETAL IDEAS} In five main algorithms we have learned, what is the key fundamental ideas behind them.
+\par\medskip
+\hspace*{7mm}\textbf{Fuzzy Logic Control} (4 points)\par
+\vspace{34mm}
+\hspace*{7mm}\textbf{Genetic Algorithm} (4 points)\par
+\vspace{34mm}
+\hspace*{7mm}\textbf{Artificial Neural Network} (4 points)\par
+\vspace{34mm}
+\hspace*{7mm}\textbf{Naïve Bayesian Classification} (4 points)\par
+\vspace{34mm}
+\hspace*{7mm}\textbf{Reinforcement Learning} (4 points)
+
+\clearpage
+% Q5. Cropped words are documented in TRANSCRIPTION_QA.md.
+\question{5}{GENETIC ALGORITHM} Using your knowledge about Genetic Algorithm
+\begin{itemize}[label=$\circ$,leftmargin=11mm,topsep=3pt]
+\raggedright
+\item Please explain how important of the two genetic operators, \textbf{Crossover} and \textbf{Mutation} toward the efficiency of the GA. (6 points)
+\vspace{19mm}
+\item What will be happen if Mutation probability is set to be 0? (2 points)
+\vspace{12mm}
+\item What will be happen if there is no Elitism Set? (2 points)
+\vspace{13mm}
+\item In general, Neural Networks that have their structure in multi layers linking together
+with their weights, normally use the learning algorithm called Backpropagation
+(based on Gradient Descent algorithm) in order to adjust their weights. However,
+\textbf{\textit{please explain in some details how we can use Genetic Algorithms in order to train
+the Neural Networks}} instead of using Backpropagation. In fact, it is called
+\textbf{\uline{Evolutionary Neural Networks}}. In addition, please also explain in short
+what the advantages and disadvantages for this approach. (10 points)
+\end{itemize}
+
+\clearpage
+% Q6
+\begin{minipage}[t]{107mm}
+\vspace{0pt}
+\question{6}{ALIFE} In Artificial Life: there is one who describe it as
+\par\medskip\ldots
+\par\medskip
+\fbox{\begin{minipage}{102mm}
+\itshape The concept of artificial life can take different meanings.
+In its current usage, the term artificial life (ALife) was
+coined in the late 1980s by Langton (1989), who originally
+defined it as “life made by man rather than by nature,”
+i.e., it is the study of man-made systems that exhibit
+behaviors characteristic of natural living systems.
+\end{minipage}}
+\end{minipage}\hfill
+\begin{minipage}[t]{54mm}
+\vspace{0pt}
+\begin{tikzpicture}
+  \node[inner sep=0pt,anchor=south west] (alife)
+    {\includegraphics[width=54mm]{figures/Q06_Artificial_Life_Illustration.png}};
+  \node[anchor=north west,inner sep=0pt,xshift=1.5mm,yshift=-1.3mm,
+    text=white,font=\rmfamily\itshape\bfseries\fontsize{18}{21}\selectfont]
+    at (alife.north west) {Artificial Life};
+\end{tikzpicture}\par
+\end{minipage}
+\par\vspace{4mm}
+\hspace*{5mm}Please explain 5 different benefits of doing research in this field. (20 points)\par
+\foreach \i in {1,...,5}{%
+  \noindent\hspace*{5mm}\textbf{(\i)}\par
+  \ifnum\i<5 \vspace{22mm}\fi
+}
+
+\clearpage
+% Q7
+\question{7}{REINFORCEMENT LEARNING} (20 points)\par
+\begin{minipage}[t]{84mm}
+\vspace{0pt}\raggedright
+A state diagram shown on the right has only 4 states.
+Each state has its own actions that maybe change to be a new state and also gets a reward or a punishment depending on its action as well. The X state has 2 possible actions; \textit{A (reward = 0) and B(reward = 0).} The Y state has 2 possible actions; \textit{A (reward = -1) and B(reward = 0).} The Z state has 2 possible actions; \textit{A (reward = 0) and B(reward = 1).} The G State has 2 possible actions; \textit{A (reward = 0) and B(reward = 0).} All actions with reward in parenthesis in all states are shown in the above picture.
+\end{minipage}\hfill
+\begin{minipage}[t]{76mm}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>={Latex[length=1.8mm]},
+  state/.style={circle,draw,fill=gray!15,line width=.65pt,minimum size=14mm,inner sep=0pt,font=\sffamily\bfseries\large},
+  edge label/.style={font=\sffamily\bfseries\small,inner sep=0pt}]
+  \path[use as bounding box] (0,-1) rectangle (76,57);
+  \node[state] (X) at (11,17) {X};
+  \node[state] (Y) at (26,47) {Y};
+  \node[state] (Z) at (45,10) {Z};
+  \node[state] (G) at (62,37) {G};
+  \draw[->,line width=.65pt] (X.100) .. controls (7,40) and (-8,29) .. (X.145);
+  \node[edge label] at (4.3,36.3) {A(0)};
+  \draw[->,line width=.65pt] (Y.194) .. controls (10,46) and (8,38) .. (X.104);
+  \node[edge label] at (11,48) {A(-1)};
+  \draw[->,line width=.65pt] (X.68) .. controls (16,36) and (21,28) .. (Y.235);
+  \node[edge label] at (21,24) {B(0)};
+  \draw[->,line width=.65pt] (Y.325) .. controls (38,37) and (43,32) .. (Z.95);
+  \node[edge label] at (39,43) {B(0)};
+  \draw[->,line width=.65pt] (Z.148) .. controls (29,20) and (28,29) .. (Y.274);
+  \node[edge label] at (32,15) {A(0)};
+  \draw[->,line width=.65pt] (G.255) .. controls (58,20) and (49,27) .. (Z.68);
+  \node[edge label] at (51,28.5) {A(0)};
+  \draw[->,line width=.65pt] (Z.13) .. controls (67,11) and (71,25) .. (G.310);
+  \node[edge label] at (58,7) {B(1)};
+  \draw[->,line width=.65pt] (G.27) .. controls (77,50) and (77,34) .. (G.8);
+  \node[edge label] at (68,49) {B(0)};
+\end{tikzpicture}
+\end{minipage}
+\par\medskip
+Please use Q learning to solve this problem. For Q learning, the update equation is \ldots
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\[
+\scalebox{1.48}{$\displaystyle
+Q(s_t,a_t)\leftarrow Q(s_t,a_t)+\alpha
+ \left[r_{t+1}+\gamma\max_{a} Q(s_{t+1},a)-Q(s_t,a_t)\right]$}
+\]
+\endgroup
+With initial \textbf{\uline{Q(s,a) for all s, a to 0, $\alpha$=0.5 and $\gamma$=0.8}}.\par
+By using Q-learning approach, please fill all values in the below table, given the start state is in the X state and series of actions started with “B” and getting reward as 0.
+
+\medskip
+{\centering
+\begin{tikzpicture}[x=1mm,y=.87mm,line width=.4pt,font=\small]
+  \fill[examlightgray] (17,-10) rectangle (34,-124.4);
+  \fill[examlightgray] (0,-10) rectangle (159.8,-15.2);
+  \fill[examgray] (0,0) rectangle (159.8,-10);
+  \draw (0,0) rectangle (159.8,-124.4);
+  \draw (51,-5)--(159.8,-5) (0,-10)--(159.8,-10);
+  \foreach \x in {17,34,51}{\draw (\x,0)--(\x,-124.4);}
+  \foreach \i in {1,...,7}{
+    \pgfmathsetmacro{\x}{51+13.6*\i}
+    \draw (\x,-5)--(\x,-124.4);
+  }
+  \foreach \row in {1,...,21}{
+    \draw (0,{-10-5.2*\row})--(159.8,{-10-5.2*\row});
+  }
+  \node[font=\small\bfseries] at (8.5,-5) {State};
+  \node[font=\small\bfseries] at (25.5,-5) {Action};
+  \node[font=\small\bfseries] at (42.5,-5) {Reward};
+  \node[font=\small\bfseries] at (105.4,-2.5) {Q(s,a)};
+  \foreach \key [count=\i from 0] in
+    {{(X,A)},{(X,B)},{(Y,A)},{(Y,B)},{(Z,A)},{(Z,B)},{(G,A)},{(G,B)}}{
+    \pgfmathsetmacro{\centerx}{57.8+13.6*\i}
+    \node[font=\small\bfseries] at (\centerx,-7.5) {\key};
+    \node[font=\small\bfseries] at (\centerx,-12.6) {0};
+  }
+  \node[font=\small\bfseries] at (8.5,-12.6) {X};
+  \node[font=\small\bfseries] at (42.5,-12.6) {0};
+  \foreach \action [count=\row from 0] in {B,B,B,B,A,A,B,A,A,B,B,A,B,B,B,A,A,A,B,B,B,B}{
+    \node[font=\small\bfseries] at (25.5,{-12.6-5.2*\row}) {\action};
+  }
+\end{tikzpicture}\par}
+\medskip
+\textbf{\textit{Please explain a little bit} about final policy getting from Q learning above\ldots}
+\par\vspace{.5mm}
+\noindent\rule{\linewidth}{.6pt}\par\vspace{0mm}
+\noindent\rule{\linewidth}{.6pt}\par\vspace{0mm}
+\noindent\rule{\linewidth}{.6pt}\label{exam:last-page}
+
+\end{document}
