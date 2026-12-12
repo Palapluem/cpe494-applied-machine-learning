@@ -17,6 +17,8 @@ exam preparation, and a runnable snapshot of Assignment 7.
 | 7. Naïve Bayes Classifier | [Slides](<lecture/Lecture 7_Naïve Bayes Classifier/>) |
 
 Use the numbered lecture folders to find the materials for each topic.
+A [print edition of all seven lectures](lecture/CPE494_7_Lectures_6_pages_per_1.pdf)
+places six slides on each page.
 
 ## Assignments
 
@@ -60,7 +62,13 @@ and follow the README in the assignment folder. A clone at
 
 ## Exam preparation
 
-Start with [the preparation folder](lecture/preparation/). It includes
-[worked exam practice](lecture/preparation/AML_Exam_Practice.pdf), the Fuzzy
-Control exercise and solution, ANN and Q-learning examples, and the
-[2026 final exam transcription](lecture/preparation/CPE494_Final_Exam/).
+The [preparation folder](lecture/preparation/) contains the print files and
+their references.
+
+- [Open-book guide](lecture/preparation/CPE494_Open_Book_Guide_22_Sheets.pdf)
+- [Worked exam practice](lecture/preparation/CPE494_Exam_Practice_Solutions_2up.pdf)
+  and the [original practice paper](lecture/preparation/AML_Exam_Practice.pdf)
+- [Combined exercises](lecture/preparation/CPE494_Preparation_Exercises_Combined.pdf)
+  for Fuzzy Control, ANN, and Q-learning
+- [Sample third exam from CPE 377 / CPE 640](<lecture/preparation/Example Third Exam.pdf>)
+- [CPE494 final exam transcription](lecture/preparation/CPE494_Final_Exam/)
