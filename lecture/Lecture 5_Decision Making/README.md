@@ -1,8 +1,9 @@
 # Lecture 5: Decision Making Under Uncertainty
 
-This folder contains the lecture slides in PowerPoint and PDF formats, plus
-spreadsheet exercises for Markov decision processes (MDPs).
+Start with the [lecture PDF](<Decision Making Under Uncertainty.pdf>) or the
+[PowerPoint slides](<Decision Making Under Uncertainty.pptx>).
 
-The `Decision Making/` subfolder holds the supplied Excel workbook examples.
-Some use the macro-enabled `.xlsm` format and may require desktop Excel to run
-their simulations.
+The [Decision Making exercises](<Decision Making/>) contain Excel examples
+for Markov decision processes. Use desktop Excel for the macro-enabled
+`.xlsm` simulations. Lecture 6 continues with
+[reinforcement learning and Q-learning](<../Lecture 6_Reinforcement Learning/>).
