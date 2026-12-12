@@ -14,10 +14,10 @@ Lecture materials:
 - [Lecture 4: Introduction to Neural Networks](<../../lecture/Lecture 4_Introduction to Neural Networks/>)
 - [Lecture 5: Decision Making Under Uncertainty](<../../lecture/Lecture 5_Decision Making/>)
 
-The PyNNSimbot starter is maintained in the separate fork on the
+The PyNNSimbot implementation is maintained on the
 [`assignment-5-ann` branch](https://github.com/Palapluem/cpe-aml/tree/assignment-5-ann/asm-5_PyNNSimbot).
-See its README for setup, data collection, training, evaluation and submission
-commands.
+See the [implementation guide](https://github.com/Palapluem/cpe-aml/blob/assignment-5-ann/asm-5_PyNNSimbot/README.md)
+for setup, data collection, training, and evaluation.
 
 The fork now implements collection, consistent scaling, ANN training with
 episode holdout, simulator evaluation and learning curves. Reproduction
